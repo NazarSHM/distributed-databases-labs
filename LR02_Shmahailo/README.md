@@ -106,6 +106,7 @@ Docker Python 3.11 обрано для сумісності драйвера cas
 - daily_station.csv, daily_region.csv — агрегована енергогенерація.
 - run_summary.json — кількості, параметри та підсумок перевірки.
 - cqlsh_demo.txt, python_run.txt — фактичний консольний вивід.
+- powershell_full.txt — повний журнал запуску 18.12.2026 (12 тестів, усі успішні).
 
 ## Docker Compose
 
@@ -124,3 +125,11 @@ volume. Файл docker-compose.yml уже створено на поперед�
 
 Вимірювання містяться в results/. Текстові журнали перекодовано з UTF-16
 у UTF-8 для читабельного перегляду на GitHub, зміст виводу збережено.
+
+## Звіт
+
+- [LR02_Report_Shmahailo.pdf](report/LR02_Report_Shmahailo.pdf)
+- [LR02_Report_Shmahailo.docx](report/LR02_Report_Shmahailo.docx)
+
+Звіт містить текстові фрагменти фактичного сеансу PowerShell;
+скриншоти не додано. Повний журнал: [powershell_full.txt](results/powershell_full.txt).

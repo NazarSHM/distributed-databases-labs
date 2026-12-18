@@ -1,0 +1,292 @@
+
+    Directory: C:\Projects\distributed-databases-labs
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        18.12.2026     21:04                LR02_Shmahailo
+
+
+PS C:\Projects\distributed-databases-labs>
+PS C:\Projects\distributed-databases-labs> cd C:\Projects\distributed-databases-labs\LR02_Shmahailo
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> @'
+>> services:
+>>   cassandra:
+>>     image: cassandra:4.1.12
+>>     container_name: cassandra-shmahailo
+>>     ports:
+>>       - "127.0.0.1:9042:9042"
+>>     environment:
+>>       CASSANDRA_CLUSTER_NAME: SolarCluster-Shmahailo
+>>       CASSANDRA_DC: datacenter1
+>>       CASSANDRA_RACK: rack1
+>>       MAX_HEAP_SIZE: "1024M"
+>>       HEAP_NEWSIZE: "256M"
+>>     volumes:
+>>       - cassandra_data:/var/lib/cassandra
+>>     healthcheck:
+>>       test: ["CMD-SHELL", "cqlsh 127.0.0.1 9042 -e 'SELECT release_version FROM system.local;'"]
+>>       interval: 15s
+>>       timeout: 10s
+>>       retries: 15
+>>       start_period: 60s
+>>
+>> volumes:
+>>   cassandra_data:
+>> '@ | Set-Content -Path docker-compose.yml -Encoding ASCII
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker compose up -d --wait --wait-timeout 240
+[+] up 14/14
+ ✔ Image cassandra:4.1.12               Pulled                                                                                                       8.5s
+ ✔ Network lr02_shmahailo_default       Created                                                                                                      0.1s
+ ✔ Volume lr02_shmahailo_cassandra_data Created                                                                                                      0.0s
+ ✔ Container cassandra-shmahailo        Healthy                                                                                                     76.7s
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker compose up -d --wait --wait-timeout 240
+[+] up 1/1
+ ✔ Container cassandra-shmahailo Healthy                                                                                                             0.5s
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker compose ps
+NAME                  IMAGE              COMMAND                  SERVICE     CREATED         STATUS                   PORTS
+cassandra-shmahailo   cassandra:4.1.12   "docker-entrypoint.s…"   cassandra   9 minutes ago   Up 8 minutes (healthy)   127.0.0.1:9042->9042/tcp
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo>
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker compose exec -T cassandra nodetool status
+
+Datacenter: datacenter1
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load        Tokens  Owns (effective)  Host ID                               Rack
+UN  172.19.0.2  104.38 KiB  16      100.0%            04cbd76c-6f99-4b26-8cb5-07d476bb7140  rack1
+
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo>
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker compose exec -T cassandra cqlsh -e "SELECT cluster_name, release_version, data_center FROM system.local;"
+
+ cluster_name           | release_version | data_center
+------------------------+-----------------+-------------
+ SolarCluster-Shmahailo |          4.1.12 | datacenter1
+
+(1 rows)
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> cd C:\Projects\distributed-databases-labs\LR02_Shmahailo
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo>
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> New-Item -ItemType Directory -Force results
+
+
+    Directory: C:\Projects\distributed-databases-labs\LR02_Shmahailo
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        18.12.2026     21:23                results
+
+
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo>
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker compose cp schema.cql cassandra:/tmp/schema.cql
+[+] copy 1/1
+ ✔ cassandra-shmahailo Copied schema.cql to cassandra-shmahailo:/tmp/schema.cql                                                                      0.0s
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo>
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker compose exec -T cassandra cqlsh -f /tmp/schema.cql
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo>
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker compose exec -T cassandra cqlsh -e "DESCRIBE KEYSPACES;"
+
+solar_shmahailo  system_auth         system_schema  system_views
+system           system_distributed  system_traces  system_virtual_schema
+
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo>
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker compose exec -T cassandra cqlsh -e "USE solar_shmahailo; DESCRIBE TABLES;"
+
+daily_generation         readings_by_station  weather_by_station
+readings_by_region_date  regional_summary
+
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker compose cp manual_demo.cql cassandra:/tmp/manual_demo.cql
+[+] copy 1/1
+ ✔ cassandra-shmahailo Copied manual_demo.cql to cassandra-shmahailo:/tmp/manual_demo.cql                                                            0.0s
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo>
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker compose exec -T cassandra cqlsh -f /tmp/manual_demo.cql | Tee-Object -FilePath results/cqlsh_demo.txt
+
+ station_id     | measured_at                     | power_kw | voltage_v | current_a | panel_temp_c
+----------------+---------------------------------+----------+-----------+-----------+--------------
+ DEMO_SHMAHAILO | 2026-12-17 10:20:00.000000+0000 |       14 |       390 |      35.9 |           44
+ DEMO_SHMAHAILO | 2026-12-17 10:10:00.000000+0000 |     13.2 |       388 |     34.02 |           43
+ DEMO_SHMAHAILO | 2026-12-17 10:00:00.000000+0000 |     12.5 |       385 |     32.47 |           42
+
+(3 rows)
+
+ count
+-------
+     3
+
+(1 rows)
+
+CREATE TABLE solar_shmahailo.readings_by_station (
+    station_id text,
+    measured_at timestamp,
+    current_a double,
+    panel_temp_c double,
+    power_kw double,
+    reading_day date,
+    region text,
+    voltage_v double,
+    PRIMARY KEY (station_id, measured_at)
+) WITH CLUSTERING ORDER BY (measured_at DESC)
+    AND additional_write_policy = '99p'
+    AND bloom_filter_fp_chance = 0.01
+    AND caching = {'keys': 'ALL', 'rows_per_partition': 'NONE'}
+    AND cdc = false
+    AND comment = ''
+    AND compaction = {'class': 'org.apache.cassandra.db.compaction.SizeTieredCompactionStrategy', 'max_threshold': '32', 'min_threshold': '4'}
+    AND compression = {'chunk_length_in_kb': '16', 'class': 'org.apache.cassandra.io.compress.LZ4Compressor'}
+    AND memtable = 'default'
+    AND crc_check_chance = 1.0
+    AND default_time_to_live = 0
+    AND extensions = {}
+    AND gc_grace_seconds = 864000
+    AND max_index_interval = 2048
+    AND memtable_flush_period_in_ms = 0
+    AND min_index_interval = 128
+    AND read_repair = 'BLOCKING'
+    AND speculative_retry = '99p';
+
+CREATE TABLE solar_shmahailo.readings_by_region_date (
+    region text,
+    reading_day date,
+    station_id text,
+    measured_at timestamp,
+    current_a double,
+    panel_temp_c double,
+    power_kw double,
+    voltage_v double,
+    PRIMARY KEY ((region, reading_day), station_id, measured_at)
+) WITH CLUSTERING ORDER BY (station_id ASC, measured_at DESC)
+    AND additional_write_policy = '99p'
+    AND bloom_filter_fp_chance = 0.01
+    AND caching = {'keys': 'ALL', 'rows_per_partition': 'NONE'}
+    AND cdc = false
+    AND comment = ''
+    AND compaction = {'class': 'org.apache.cassandra.db.compaction.SizeTieredCompactionStrategy', 'max_threshold': '32', 'min_threshold': '4'}
+    AND compression = {'chunk_length_in_kb': '16', 'class': 'org.apache.cassandra.io.compress.LZ4Compressor'}
+    AND memtable = 'default'
+    AND crc_check_chance = 1.0
+    AND default_time_to_live = 0
+    AND extensions = {}
+    AND gc_grace_seconds = 864000
+    AND max_index_interval = 2048
+    AND memtable_flush_period_in_ms = 0
+    AND min_index_interval = 128
+    AND read_repair = 'BLOCKING'
+    AND speculative_retry = '99p';
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker build -f Dockerfile.python -t cassandra-python-shmahailo .
+[+] Building 8.9s (9/9) FINISHED                                                                                                    docker:desktop-linux
+ => [internal] load build definition from Dockerfile.python                                                                                         0.0s
+ => => transferring dockerfile: 191B                                                                                                                0.0s
+ => [internal] load metadata for docker.io/library/python:3.11-slim                                                                                 1.5s
+ => [internal] load .dockerignore                                                                                                                   0.0s
+ => => transferring context: 93B                                                                                                                    0.0s
+ => [1/4] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34                           1.9s
+ => => resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34                           0.0s
+ => => sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea 248B / 248B                                                          0.1s
+ => => sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 14.47MB / 14.47MB                                                    0.9s
+ => => sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 1.29MB / 1.29MB                                                      0.5s
+ => => extracting sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4                                                           0.4s
+ => => extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808                                                           0.9s
+ => => extracting sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea                                                           0.0s
+ => [internal] load build context                                                                                                                   0.0s
+ => => transferring context: 68B                                                                                                                    0.0s
+ => [2/4] WORKDIR /app                                                                                                                              0.1s
+ => [3/4] COPY requirements.txt /tmp/requirements.txt                                                                                               0.1s
+ => [4/4] RUN python -m pip install --no-cache-dir -r /tmp/requirements.txt                                                                         3.5s
+ => exporting to image                                                                                                                              1.5s
+ => => exporting layers                                                                                                                             1.0s
+ => => exporting manifest sha256:d385a54109b15bf1bab34116eb91bf7ebcac318c42c49b3401a861989e4ee94e                                                   0.0s
+ => => exporting config sha256:3c8715f7168ab75ab4eb8d63b1f975048e1a395cc732c030d4a8b9fcd1a2e6ab                                                     0.0s
+ => => exporting attestation manifest sha256:c323e556129083b9729160d1c642a35bfcb1b073ba1dde507b0d44d470370660                                       0.0s
+ => => exporting manifest list sha256:939cb6cfe13351543635e202ec689339fbf8b023ade6f227d0b3cd360a275d38                                              0.0s
+ => => naming to docker.io/library/cassandra-python-shmahailo:latest                                                                                0.0s
+ => => unpacking to docker.io/library/cassandra-python-shmahailo:latest                                                                             0.4s
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker run --rm -v "$($PWD.Path):/app" cassandra-python-shmahailo python -m unittest -v
+test_detect_missing_and_duplicate (test_benchmark.BenchmarkTests.test_detect_missing_and_duplicate) ... ok
+test_equivalent_reordered (test_benchmark.BenchmarkTests.test_equivalent_reordered) ... ok
+test_paired_benchmark (test_benchmark.BenchmarkTests.test_paired_benchmark) ... ok
+test_energy (test_solar_model.SolarTests.test_energy) ... ok
+test_hourly (test_solar_model.SolarTests.test_hourly) ... ok
+test_percentile (test_solar_model.SolarTests.test_percentile) ... ok
+test_physical_model (test_solar_model.SolarTests.test_physical_model) ... ok
+test_population (test_solar_model.SolarTests.test_population) ... ok
+test_reproducibility (test_solar_model.SolarTests.test_reproducibility) ... ok
+test_schema_five_tables (test_solar_model.SolarTests.test_schema_five_tables) ... ok
+test_station_region_limits (test_solar_model.SolarTests.test_station_region_limits) ... ok
+test_time_and_uniqueness (test_solar_model.SolarTests.test_time_and_uniqueness) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.187s
+
+OK
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker run --rm --name cassandra-python-shmahailo --network lr02_shmahailo_default -v "$($PWD.Path):/app" cassandra-python-shmahailo python cassandra_shmahailo.py --host cassandra | Tee-Object -FilePath results/python_run.txt
+CONNECTED: SolarCluster-Shmahailo | Cassandra 4.1.12 | datacenter1
+KEYSPACE: solar_shmahailo | rf=1 | datacenter1
+DATA: 50 stations, 5 regions, 7200 samples, 2026-12-18 UTC, 10-minute interval
+INSERT readings_by_station          7200/ 7200 rows |    2.878 s |   2501.52 rows/s
+INSERT weather_by_station           7200/ 7200 rows |    2.263 s |   3181.52 rows/s
+INSERT daily_generation               50/   50 rows |    0.015 s |   3284.31 rows/s
+INSERT regional_summary                5/    5 rows |    0.004 s |   1167.04 rows/s
+INSERT readings_by_region_date      7200/ 7200 rows |    1.779 s |   4047.58 rows/s
+
+VALIDATION
+VERIFIED readings_by_station         7200/ 7200
+VERIFIED weather_by_station          7200/ 7200
+VERIFIED daily_generation              50/   50
+VERIFIED regional_summary               5/    5
+VERIFIED readings_by_region_date     7200/ 7200
+TOTAL: 21655 verified rows (including denormalized copies)
+
+QUERY BENCHMARK (same result sets; full client-side retrieval)
+one_station_day    station_id  | queries= 1 | rows= 144 | median=   2.057 ms | p95=   4.596 ms
+one_station_day    region_date | queries= 1 | rows= 144 | median=   2.079 ms | p95=   5.009 ms
+whole_region_day   station_id  | queries=10 | rows=1440 | median=  21.169 ms | p95=  24.234 ms
+whole_region_day   region_date | queries= 1 | rows=1440 | median=   7.640 ms | p95=  11.537 ms
+
+PARTITIONS (actual row counts)
+station_id  partitions=50 | min=144 | median=144 | max=144
+region_date partitions= 5 | min=1440 | median=1440 | max=1440
+
+DYNAMIC SUBVARIANT C | SOLAR_KV_001 | 2026-12-18 UTC
+00:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+01:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+02:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+03:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+04:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+05:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+06:00 | mean= 1.573 kW | max= 3.121 kW | samples=6
+07:00 | mean= 5.667 kW | max= 7.676 kW | samples=6
+08:00 | mean= 9.024 kW | max=11.262 kW | samples=6
+09:00 | mean=11.036 kW | max=12.473 kW | samples=6
+10:00 | mean=11.205 kW | max=13.001 kW | samples=6
+11:00 | mean=12.794 kW | max=14.368 kW | samples=6
+12:00 | mean=11.043 kW | max=13.076 kW | samples=6
+13:00 | mean= 8.655 kW | max=10.991 kW | samples=6
+14:00 | mean= 6.275 kW | max= 8.352 kW | samples=6
+15:00 | mean= 2.059 kW | max= 3.222 kW | samples=6
+16:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+17:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+18:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+19:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+20:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+21:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+22:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+23:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+Peak hourly mean: 12.794 kW at 11:00 UTC
+Minimum hourly mean: 0.000 kW at 00:00, 01:00, 02:00, 03:00, 04:00, 05:00, 16:00, 17:00, 18:00, 19:00, 20:00, 21:00, 22:00, 23:00 UTC
+Last 3 readings: SOLAR_KV_001
+2026-12-18T23:50:00Z | power=0.000 kW | voltage=366.03 V | current=0.000 A | panel temp=1.68 C
+2026-12-18T23:40:00Z | power=0.000 kW | voltage=373.95 V | current=0.000 A | panel temp=2.69 C
+2026-12-18T23:30:00Z | power=0.000 kW | voltage=372.42 V | current=0.000 A | panel temp=2.26 C
+
+REGIONAL ENERGY (kWh)
+Boryspil   | stations=10 | energy= 1037.162 kWh | mean power= 4.322 kW
+Brovary    | stations=10 | energy=  964.945 kWh | mean power= 4.021 kW
+Bucha      | stations=10 | energy= 1016.072 kWh | mean power= 4.234 kW
+Fastiv     | stations=10 | energy=  998.793 kWh | mean power= 4.162 kW
+Obukhiv    | stations=10 | energy= 1009.330 kWh | mean power= 4.206 kW
+Total generated energy: 5026.303 kWh
+
+SUCCESS: all five tables validated, query result sets equivalent.
+Saved CSV and JSON files to results/.
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> Compress-Archive -Path results\* -DestinationPath LR02_results.zip -Force
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo>
