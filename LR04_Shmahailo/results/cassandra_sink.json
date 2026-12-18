@@ -1,0 +1,16 @@
+{
+  "sessions": 1000,
+  "daily_contributions": 1000,
+  "daily_totals": 500,
+  "anomalies": 27,
+  "committed_transactions": 1000,
+  "phase_records": 4000,
+  "event_count": 6000,
+  "total_energy_wh": 16771.758333333342,
+  "run_id": "4ef7e8e654974a7d9aae025c19b47212",
+  "new_transactions": 1000,
+  "reused_transactions": 0,
+  "sink_elapsed_s": 18.649581205001596,
+  "session_throughput_per_s": 53.62050702413692,
+  "replay": false
+}

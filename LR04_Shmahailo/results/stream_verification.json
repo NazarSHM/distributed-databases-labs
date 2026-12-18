@@ -1,0 +1,10 @@
+{
+  "run_id": "4ef7e8e654974a7d9aae025c19b47212",
+  "sessions": 1000,
+  "telemetry_aggregated": 6000,
+  "anomalies": 27,
+  "invalid": 1,
+  "duplicates": 0,
+  "total_energy_wh": 16771.758333333346,
+  "elapsed_verification_s": 5.228305134000038
+}

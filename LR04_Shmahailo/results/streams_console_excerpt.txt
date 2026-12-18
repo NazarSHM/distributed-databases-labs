@@ -1,0 +1,105 @@
+docker run --rm -v "$($PWD.Path):/app" solar-python-shmahailo-lr04 python -m unittest -v test_solar_data
+test_anomalies (test_solar_data.SolarTests.test_anomalies) ... ok
+test_determinism (test_solar_data.SolarTests.test_determinism) ... ok
+test_energy (test_solar_data.SolarTests.test_energy) ... ok
+test_population (test_solar_data.SolarTests.test_population) ... ok
+test_sessions (test_solar_data.SolarTests.test_sessions) ... ok
+test_verifier_rejects_bad_record (test_solar_data.SolarTests.test_verifier_rejects_bad_record) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.169s
+
+OK
+PS C:\Projects\distributed-databases-labs\LR04_Shmahailo> docker run --rm --name producer-shmahailo-lr04 --network lr04_shmahailo_default -v "$($PWD.Path):/app" solar-python-shmahailo-lr04 python produce_shmahailo.py
+%4|1797628454.380|GETPID|producer-shmahailo-lr04#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+Registry: 500/500 records delivered
+Producer: producer-shmahailo-lr04 | run=4ef7e8e654974a7d9aae025c19b47212
+Telemetry: 6000/6000 | invalid: 1 | clock: 12 | ACKs: 6013
+Expected sessions: 1000 | expected anomalies: 27
+Replay speed: 53767.14 records/s; nominal 16.67 records/s
+Expected data saved to results/stream_expected.json
+PS C:\Projects\distributed-databases-labs\LR04_Shmahailo> docker volume create lr04_shmahailo_streams_state
+lr04_shmahailo_streams_state
+PS C:\Projects\distributed-databases-labs\LR04_Shmahailo>
+PS C:\Projects\distributed-databases-labs\LR04_Shmahailo> docker run -d --name streams-shmahailo-lr04 --network lr04_shmahailo_default --memory 1400m -v lr04_shmahailo_streams_state:/state solar-streams-shmahailo-lr04
+b995594b649761be580c163850ce7c2216263beee7b178a2d61db207a877005d
+PS C:\Projects\distributed-databases-labs\LR04_Shmahailo> docker logs --tail 70 streams-shmahailo-lr04
+Picked up JAVA_TOOL_OPTIONS: -Xms128m -Xmx384m -Dorg.slf4j.simpleLogger.defaultLogLevel=warn
+Kafka Streams application: solar-streams-shmahailo-lr04 | processing.guarantee=exactly_once_v2 | gap=5m | grace=1m
+Topologies:
+   Sub-topology: 0 for global store (will not generate tasks)
+    Source: KSTREAM-SOURCE-0000000000 (topics: [solar-devices-shmahailo-lr04])
+      --> KTABLE-SOURCE-0000000001
+    Processor: KTABLE-SOURCE-0000000001 (stores: [panel-registry-shmahailo])
+      --> none
+      <-- KSTREAM-SOURCE-0000000000
+  Sub-topology: 1
+    Source: KSTREAM-SOURCE-0000000002 (topics: [solar-input-shmahailo-lr04])
+      --> KSTREAM-FILTER-0000000003
+    Processor: KSTREAM-FILTER-0000000003 (stores: [])
+      --> KSTREAM-MAPVALUES-0000000004
+      <-- KSTREAM-SOURCE-0000000002
+    Processor: KSTREAM-MAPVALUES-0000000004 (stores: [])
+      --> KSTREAM-FILTER-0000000005, KSTREAM-FILTER-0000000007
+      <-- KSTREAM-FILTER-0000000003
+    Processor: KSTREAM-FILTER-0000000007 (stores: [])
+      --> KSTREAM-LEFTJOIN-0000000008
+      <-- KSTREAM-MAPVALUES-0000000004
+    Processor: KSTREAM-LEFTJOIN-0000000008 (stores: [])
+      --> KSTREAM-FILTER-0000000011, KSTREAM-FILTER-0000000009
+      <-- KSTREAM-FILTER-0000000007
+    Processor: KSTREAM-FILTER-0000000011 (stores: [])
+      --> KSTREAM-AGGREGATE-0000000014, KSTREAM-FLATMAP-0000000012
+      <-- KSTREAM-LEFTJOIN-0000000008
+    Processor: KSTREAM-AGGREGATE-0000000014 (stores: [active-sessions-shmahailo])
+      --> KTABLE-SUPPRESS-0000000015
+      <-- KSTREAM-FILTER-0000000011
+    Processor: KTABLE-SUPPRESS-0000000015 (stores: [KTABLE-SUPPRESS-STATE-STORE-0000000016])
+      --> KTABLE-TOSTREAM-0000000017
+      <-- KSTREAM-AGGREGATE-0000000014
+    Processor: KTABLE-TOSTREAM-0000000017 (stores: [])
+      --> KSTREAM-FILTER-0000000018
+      <-- KTABLE-SUPPRESS-0000000015
+    Processor: KSTREAM-FILTER-0000000018 (stores: [])
+      --> KSTREAM-MAP-0000000019
+      <-- KTABLE-TOSTREAM-0000000017
+    Processor: KSTREAM-FILTER-0000000005 (stores: [])
+      --> KSTREAM-SINK-0000000006
+      <-- KSTREAM-MAPVALUES-0000000004
+    Processor: KSTREAM-FILTER-0000000009 (stores: [])
+      --> KSTREAM-SINK-0000000010
+      <-- KSTREAM-LEFTJOIN-0000000008
+    Processor: KSTREAM-FLATMAP-0000000012 (stores: [])
+      --> KSTREAM-SINK-0000000013
+      <-- KSTREAM-FILTER-0000000011
+    Processor: KSTREAM-MAP-0000000019 (stores: [])
+      --> KSTREAM-SINK-0000000020
+      <-- KSTREAM-FILTER-0000000018
+    Sink: KSTREAM-SINK-0000000006 (topic: solar-invalid-shmahailo-lr04)
+      <-- KSTREAM-FILTER-0000000005
+    Sink: KSTREAM-SINK-0000000010 (topic: solar-invalid-shmahailo-lr04)
+      <-- KSTREAM-FILTER-0000000009
+    Sink: KSTREAM-SINK-0000000013 (topic: solar-anomalies-shmahailo-lr04)
+      <-- KSTREAM-FLATMAP-0000000012
+    Sink: KSTREAM-SINK-0000000020 (topic: solar-sessions-shmahailo-lr04)
+      <-- KSTREAM-MAP-0000000019
+
+
+STREAMS STATE CREATED -> REBALANCING 2026-12-18T21:14:24.830805682Z
+STREAMS STATE REBALANCING -> RUNNING 2026-12-18T21:14:30.168217418Z
+PS C:\Projects\distributed-databases-labs\LR04_Shmahailo> docker run --rm --name consumer-shmahailo-lr04 --network lr04_shmahailo_default -v "$($PWD.Path):/app" solar-python-shmahailo-lr04 python verify_streams_shmahailo.py
+Consumer: consumer-shmahailo-lr04 | isolation.level=read_committed | manual commit
+SESSION {"run_id":"4ef7e8e654974a7d9aae025c19b47212","device_id":"SOLAR_KV_001","session_id":"4ef7e8e654974a7d9aae025c19b47212|SOLAR_KV_001|1797508800000|1797508950000","start_ms":1797508800000,"end_ms":1797508950000,"duration_seconds":150,"event_count":6,"total_energy_wh":15.8,"avg_power_w":316.0,"min_power_w":260,"max_power_w":388}
+SESSION {"run_id":"4ef7e8e654974a7d9aae025c19b47212","device_id":"SOLAR_KV_001","session_id":"4ef7e8e654974a7d9aae025c19b47212|SOLAR_KV_001|1797509400000|1797509550000","start_ms":1797509400000,"end_ms":1797509550000,"duration_seconds":150,"event_count":6,"total_energy_wh":15.983333333333333,"avg_power_w":319.6666666666667,"min_power_w":256,"max_power_w":380}
+SESSION {"run_id":"4ef7e8e654974a7d9aae025c19b47212","device_id":"SOLAR_KV_002","session_id":"4ef7e8e654974a7d9aae025c19b47212|SOLAR_KV_002|1797508800000|1797508950000","start_ms":1797508800000,"end_ms":1797508950000,"duration_seconds":150,"event_count":6,"total_energy_wh":17.375,"avg_power_w":347.5,"min_power_w":296,"max_power_w":404}
+{
+  "run_id": "4ef7e8e654974a7d9aae025c19b47212",
+  "sessions": 1000,
+  "telemetry_aggregated": 6000,
+  "anomalies": 27,
+  "invalid": 1,
+  "duplicates": 0,
+  "total_energy_wh": 16771.758333333346,
+  "elapsed_verification_s": 5.228305134000038
+}
+SUCCESS: every final session, anomaly and invalid event verified; no duplicates in this run.

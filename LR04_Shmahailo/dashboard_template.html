@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Monitor · ЛР №4</title>
+<style>
+:root{color-scheme:light;--bg:#edf2f5;--ink:#193242;--muted:#637584;--paper:#fff;--line:#e2e8eb;--teal:#087f77;--teal-light:#e4f5f2;--orange:#ca6933;--red:#b84548;--blue:#336da6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#102e3e;color:white;padding:28px 34px 32px}header .inner,main{max-width:1390px;margin:auto}header small{font-size:13px;color:#b1d0d7;font-weight:600;letter-spacing:.045em}
+h1{font-size:clamp(25px,3vw,38px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.7px}header p{margin:0;color:#c7dce2}header .meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px;font-size:13px}header .tag{background:#254959;padding:6px 10px;border-radius:4px}
+main{padding:24px 28px 44px}section{margin-bottom:20px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.metric,.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 6px #19324209}.metric{padding:18px 20px;min-height:112px;border-top:3px solid var(--teal)}.metric small{display:block;color:var(--muted);font-weight:550}.metric strong{display:block;font-size:31px;letter-spacing:-.8px;margin:6px 0 1px}.metric span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{padding:22px;min-width:0}h2{font-size:19px;margin:0 0 14px;letter-spacing:-.2px}h3{font-size:15px;margin:17px 0 8px}p.caption{color:var(--muted);font-size:13px;margin:10px 0 0}.bars{display:grid;gap:12px;margin:14px 0}.barrow{display:grid;grid-template-columns:minmax(125px,0.8fr) minmax(35px,1.3fr) 105px;gap:13px;align-items:center;font-size:13px}.barbg{height:13px;background:#edf2f4;border-radius:3px;overflow:hidden}.bar{height:100%;background:var(--teal);border-radius:3px}.bar.orange{background:var(--orange)}.bar.red{background:var(--red)}.bar.blue{background:var(--blue)}.value{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.table-wrap{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:5px}.table-wrap.tall{max-height:450px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}th{background:#f4f7f8;color:#49616d;font-weight:650;position:sticky;top:0;z-index:1}tbody tr:last-child td{border-bottom:0}tr[hidden]{display:none!important}tbody tr:hover{background:#f8fbfb}.num{text-align:right;font-variant-numeric:tabular-nums}.ok{color:var(--teal);font-weight:650}.bad{color:var(--red);font-weight:650}.warn{color:var(--orange);font-weight:650}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}label{font-size:13px;color:var(--muted);font-weight:600}input,select{border:1px solid #cbd6db;border-radius:5px;font:inherit;background:white;padding:8px;color:var(--ink);max-width:100%}input:focus,select:focus{outline:2px solid #91d6d1;outline-offset:1px}.controls span{font-size:13px;color:var(--muted)}
+.callout{background:var(--teal-light);border-left:4px solid var(--teal);padding:12px 14px;border-radius:3px;margin-top:12px;font-size:14px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);margin:12px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}footer{color:var(--muted);font-size:12px;margin-top:22px;overflow-wrap:anywhere}
+@media(max-width:980px){.metrics{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}main{padding:16px}.card{padding:16px}}@media(max-width:480px){header{padding:22px 16px}.metric{padding:12px;min-height:94px}.metric strong{font-size:24px}.barrow{grid-template-columns:100px 1fr 65px;gap:6px}}
+@media print{body{background:white}header{background:#fff;color:#193242;padding:12px 0}header p,header small,header .meta{color:#193242}header .tag{background:#eee}main{padding:0}.card,.metric{box-shadow:none;break-inside:avoid}.table-wrap{max-height:none;overflow:visible}.full-table{display:none}.controls{display:none}.grid{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<header><div class="inner"><small>КПІ ім. Ігоря Сікорського · ТР-62мп · Варіант 1В</small><h1>Моніторинг сонячної генерації</h1><p>Потокова обробка Kafka Streams та транзакції Cassandra</p><div class="meta"><span class="tag">Шмагайло Назар Романович</span><span class="tag" id="day"></span><span class="tag">Знімок перевірених результатів</span></div></div></header>
+<main>
+<section class="metrics" id="metrics"></section>
+<section class="grid">
+<article class="card"><h2>Енергія за сесіями</h2><div class="bars" id="windows"></div><p class="caption">Сумарна енергія 500 панелей у кожній групі сесій. Одиниця — кВт·год.</p><h3>10 панелей із найбільшою генерацією</h3><div class="bars" id="top"></div></article>
+<article class="card"><h2>Виявлені аномалії</h2><div class="bars" id="rules"></div><div class="callout" id="validation"></div><h3>Журнал 2PC</h3><div class="bars" id="phases"></div><p class="caption" id="faust"></p></article>
+</section>
+<section class="card"><h2>Семантики доставки: експеримент зі збоєм</h2><div class="legend"><span><i class="dot" style="background:#b84548"></i>Втрачені</span><span><i class="dot" style="background:#ca6933"></i>Дублікати</span></div><div class="grid"><div><h3>Втрачені повідомлення</h3><div class="bars" id="lost"></div></div><div><h3>Повторні повідомлення</h3><div class="bars" id="dup"></div></div></div><div class="table-wrap"><table id="delivery"><thead><tr><th>Семантика</th><th>Сценарій</th><th class="num">Вхід</th><th class="num">Read committed</th><th class="num">Унікальні</th><th class="num">Втрати</th><th class="num">Дублікати</th><th class="num">Read uncommitted</th><th class="num">Обробка, зап/с</th><th class="num">Повний час, с</th></tr></thead><tbody></tbody></table></div><p class="caption">Окремий Kafka consume→produce тест з однаковими вхідними даними. Повний час включає запуск і відновлення consumer group.</p></section>
+<section class="grid">
+<article class="card"><h2>Відновлення координатора 2PC</h2><div class="table-wrap"><table id="fault"><thead><tr><th>Сценарій</th><th>До відновлення</th><th>Після</th><th>Рядки до / після</th><th>Результат</th></tr></thead><tbody></tbody></table></div><p class="caption">Рядки: session_summaries / daily_stats. Тести виконані в ізольованих транзакціях.</p></article>
+<article class="card"><h2>Ідемпотентність запису</h2><div class="table-wrap"><table id="replay"><thead><tr><th>Показник</th><th>Перший запуск</th><th>Replay</th></tr></thead><tbody></tbody></table></div><div class="callout">Повторне читання не створило нових транзакцій; значення енергії та кількість рядків залишилися незмінними.</div></article>
+</section>
+<section class="grid full-table">
+<article class="card"><h2>Денна статистика панелей</h2><div class="controls"><label for="panel-search">Панель</label><input id="panel-search" placeholder="SOLAR_KV_001" type="search"><span id="panel-count"></span></div><div class="table-wrap tall"><table id="panel-table"><thead><tr><th>Панель</th><th>Дата UTC</th><th class="num">Сесії</th><th class="num">Події</th><th class="num">Енергія, Вт·год</th></tr></thead><tbody></tbody></table></div></article>
+<article class="card"><h2>Журнал аномалій</h2><div class="controls"><label for="rule-select">Тип</label><select id="rule-select"><option value="">Усі типи</option><!--RULE_OPTIONS--></select><span id="alert-count"></span></div><div class="table-wrap tall"><table id="alert-table"><thead><tr><th>Панель</th><th>Час UTC</th><th>Тип</th><th class="num">P, Вт</th><th class="num">T, °C</th><th class="num">G, Вт/м²</th><th class="num">ККД, %</th></tr></thead><tbody></tbody></table></div></article>
+</section>
+<footer id="foot"></footer>
+</main>
+<noscript><p class="caption">Усі дані відображаються без JavaScript; пошук і фільтри потребують JavaScript.</p></noscript>
+<script>
+"use strict";
+const panelRows = Array.from(document.querySelectorAll("#panel-table tbody tr"));
+const alertRows = Array.from(document.querySelectorAll("#alert-table tbody tr"));
+const search = document.getElementById("panel-search");
+const rule = document.getElementById("rule-select");
+function filterPanels() {
+  const q = search.value.trim().toUpperCase();
+  let n = 0;
+  panelRows.forEach(row => {
+    row.hidden = !row.cells[0].textContent.toUpperCase().includes(q);
+    if (!row.hidden) n++;
+  });
+  document.getElementById("panel-count").textContent = n + " із " + panelRows.length;
+}
+function filterAlerts() {
+  let n = 0;
+  alertRows.forEach(row => {
+    row.hidden = !!rule.value && row.dataset.rule !== rule.value;
+    if (!row.hidden) n++;
+  });
+  document.getElementById("alert-count").textContent = n + " записів";
+}
+search.addEventListener("input", filterPanels);
+rule.addEventListener("change", filterAlerts);
+</script></body></html>

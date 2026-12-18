@@ -1,0 +1,9 @@
+results/
+data/
+target/
+.venv/
+.git/
+__pycache__/
+*.zip
+*.pdf
+*.docx

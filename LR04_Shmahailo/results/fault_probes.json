@@ -1,0 +1,72 @@
+{
+  "run_id": "fault-4ef7e8e6-4a886218",
+  "tests": [
+    {
+      "case": "participant_no",
+      "before": "ABORTED",
+      "after": "ABORTED",
+      "sessions_before": 0,
+      "daily_before": 0,
+      "sessions_after": 0,
+      "daily_after": 0,
+      "phases": [
+        "PREPARE_STARTED",
+        "ABORTED"
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "after_prepare",
+      "process_exit_code": 73,
+      "before": "PREPARED",
+      "after": "COMMITTED",
+      "sessions_before": 0,
+      "daily_before": 0,
+      "sessions_after": 1,
+      "daily_after": 1,
+      "phases": [
+        "PREPARE_STARTED",
+        "PREPARED",
+        "COMMIT_DECIDED",
+        "COMMITTED"
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "after_decision",
+      "process_exit_code": 73,
+      "before": "COMMIT_DECIDED",
+      "after": "COMMITTED",
+      "sessions_before": 0,
+      "daily_before": 0,
+      "sessions_after": 1,
+      "daily_after": 1,
+      "phases": [
+        "PREPARE_STARTED",
+        "PREPARED",
+        "COMMIT_DECIDED",
+        "COMMITTED"
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "after_batch",
+      "process_exit_code": 73,
+      "before": "COMMIT_DECIDED",
+      "after": "COMMITTED",
+      "sessions_before": 1,
+      "daily_before": 1,
+      "sessions_after": 1,
+      "daily_after": 1,
+      "phases": [
+        "PREPARE_STARTED",
+        "PREPARED",
+        "COMMIT_DECIDED",
+        "COMMITTED"
+      ],
+      "result": "PASS"
+    }
+  ],
+  "passed": 4,
+  "failed": 0
+}

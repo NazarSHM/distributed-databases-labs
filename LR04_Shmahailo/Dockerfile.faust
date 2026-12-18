@@ -1,0 +1,3 @@
+FROM solar-python-shmahailo-lr04:latest
+RUN python -m pip install --no-cache-dir "faust-streaming==0.15.4" "aiokafka==0.15.0" && python -m pip check && python -c "import faust.transport.drivers.aiokafka; print('Faust Kafka driver import OK')"
+WORKDIR /app
