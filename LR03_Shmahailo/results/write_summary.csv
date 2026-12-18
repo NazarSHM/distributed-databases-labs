@@ -1,0 +1,5 @@
+schema,table,mode,expected_rows,acknowledged_rows,batches,max_batch_rows,concurrency,elapsed_s,rows_per_s,consistency,avg_ms,p50_ms,p95_ms,p99_ms
+simple,telemetry_simple,fresh,1080000,1080000,36000,30,12,77.283427,13974.536,LOCAL_QUORUM,25.014532,22.670284,44.936271,73.382063
+hourly,telemetry_hourly,fresh,1080000,1080000,36000,30,12,78.046524,13837.9,LOCAL_QUORUM,25.161534,23.675055,45.054957,60.847654
+daily,telemetry_daily,fresh,1080000,1080000,36000,30,12,82.383982,13109.345,LOCAL_QUORUM,26.461689,24.507719,47.303533,64.45425
+aggregate,hourly_aggregates,fresh,36000,36000,1500,24,12,13.708716,2626.067,LOCAL_QUORUM,97.137013,95.412523,141.953291,173.956338

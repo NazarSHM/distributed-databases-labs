@@ -1,0 +1,7 @@
+query,method,iterations,requests,returned_rows,concurrency_limit,avg_ms,p50_ms,p95_ms,p99_ms,speedup_p50
+latest_100,sequential,50,4,100,1,11.305493,10.924617,13.884435,14.594108,1.0
+latest_100,parallel,50,4,100,8,5.645297,5.483671,7.233348,7.806139,1.9922
+range_6h,sequential,50,6,180,1,15.202509,15.658162,18.526887,19.025228,1.0
+range_6h,parallel,50,6,180,8,5.921028,5.722274,7.671831,8.12827,2.7364
+daily_aggregation,sequential,50,24,720,1,53.703311,52.137279,65.419475,74.086432,1.0
+daily_aggregation,parallel,50,24,720,8,17.977815,17.894728,21.964618,25.134379,2.9136

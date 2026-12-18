@@ -1,0 +1,11 @@
+solar_lr03_shmahailo/telemetry_daily histograms
+Percentile      Read Latency     Write Latency          SSTables    Partition Size        Cell Count
+                    (micros)          (micros)                             (bytes)                  
+50%                     0.00              0.00              0.00             73457              8239
+75%                     0.00              0.00              0.00             73457              8239
+95%                     0.00              0.00              0.00             88148              8239
+98%                     0.00              0.00              0.00             88148              8239
+99%                     0.00              0.00              0.00             88148              8239
+Min                     0.00              0.00              0.00              2760               259
+Max                     0.00              0.00              0.00             88148              8239
+

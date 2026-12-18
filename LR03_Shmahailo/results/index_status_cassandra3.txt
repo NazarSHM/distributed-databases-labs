@@ -1,0 +1,6 @@
+
+ table_name           | index_name
+----------------------+--------------------
+ solar_lr03_shmahailo | hourly_weather_idx
+
+(1 rows)

@@ -1,0 +1,13 @@
+solar_lr03_shmahailo.mv_hourly_by_cloud has not finished building; node status is below.
+
+Host        Info   
+/172.20.0.2 STARTED
+/172.20.0.4 STARTED
+/172.20.0.3 STARTED
+solar_lr03_shmahailo.mv_hourly_by_cloud has not finished building; node status is below.
+
+Host        Info   
+/172.20.0.2 STARTED
+/172.20.0.4 STARTED
+/172.20.0.3 STARTED
+solar_lr03_shmahailo.mv_hourly_by_cloud has finished building

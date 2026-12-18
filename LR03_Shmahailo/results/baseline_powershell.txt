@@ -1,0 +1,281 @@
+
+SUCCESS: all five tables validated, query result sets equivalent.
+Saved CSV and JSON files to results/.
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> Compress-Archive -Path results\* -DestinationPath LR02_results.zip -Force
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker compose -f C:\Projects\distributed-databases-labs\LR01_Shmahailo\docker-compose.yml stop
+
+[+] stop 2/2
+ ✔ Container kafka-shmahailo     Stopped                                                                                                             0.0s
+ ✔ Container zookeeper-shmahailo Stopped                                                                                                             0.0s
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> docker compose -f C:\Projects\distributed-databases-labs\LR02_Shmahailo\docker-compose.yml stop
+
+[+] stop 1/1
+ ✔ Container cassandra-shmahailo Stopped                                                                                                             3.6s
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> [math]::Round([double](docker info --format '{{.MemTotal}}') / 1GB, 2)
+6,7
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> [math]::Round([double](docker info --format '{{.MemTotal}}') / 1GB, 2)
+6,7
+PS C:\Projects\distributed-databases-labs\LR02_Shmahailo> cd C:\Projects\distributed-databases-labs\LR03_Shmahailo
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker compose config --quiet
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker compose up -d --wait --wait-timeout 300 cassandra1
+[+] up 3/3
+ ✔ Volume lr03_shmahailo_cassandra1_data Created                                                                                                     0.0s
+ ✔ Network lr03_shmahailo_default        Created                                                                                                     0.1s
+ ✔ Container cassandra1-shmahailo-lr03   Healthy                                                                                                    65.9s
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker compose up -d --wait --wait-timeout 300 cassandra2
+[+] up 2/2
+ ✔ Volume lr03_shmahailo_cassandra2_data Created                                                                                                     0.0s
+ ✔ Container cassandra2-shmahailo-lr03   Healthy                                                                                                    75.8s
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker compose up -d --wait --wait-timeout 300 cassandra3
+[+] up 2/2
+ ✔ Volume lr03_shmahailo_cassandra3_data Created                                                                                                     0.0s
+ ✔ Container cassandra3-shmahailo-lr03   Healthy                                                                                                    76.8s
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker compose ps
+NAME                        IMAGE              COMMAND                  SERVICE      CREATED              STATUS                        PORTS
+cassandra1-shmahailo-lr03   cassandra:4.1.12   "docker-entrypoint.s…"   cassandra1   4 minutes ago        Up 4 minutes (healthy)        7000-7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp
+cassandra2-shmahailo-lr03   cassandra:4.1.12   "docker-entrypoint.s…"   cassandra2   3 minutes ago        Up 3 minutes (healthy)        7000-7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp
+cassandra3-shmahailo-lr03   cassandra:4.1.12   "docker-entrypoint.s…"   cassandra3   About a minute ago   Up About a minute (healthy)   7000-7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker compose exec -T cassandra1 nodetool status
+Datacenter: datacenter1
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load        Tokens  Owns (effective)  Host ID                               Rack
+UN  172.20.0.3  75.23 KiB   16      63.3%             ad6751cb-c59d-4a7b-94a7-30e187699342  rack2
+UN  172.20.0.2  109.43 KiB  16      61.0%             b86fcb3f-07b2-43e9-a023-7628f2cff03a  rack1
+
+Datacenter: datacenter2
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load        Tokens  Owns (effective)  Host ID                               Rack
+UN  172.20.0.4  104.29 KiB  16      75.7%             2c63d74e-8826-4e51-8c3a-059a5a7c86e9  rack1
+
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> cd C:\Projects\distributed-databases-labs\LR03_Shmahailo
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker compose cp bootstrap.cql cassandra1:/tmp/bootstrap.cql
+[+] copy 1/1
+ ✔ cassandra1-shmahailo-lr03 Copied bootstrap.cql to cassandra1-shmahailo-lr03:/tmp/bootstrap.cql                                                    0.0s
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo>
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker compose exec -T cassandra1 cqlsh -f /tmp/bootstrap.cql
+
+CREATE KEYSPACE solar_lr03_shmahailo WITH replication = {'class': 'NetworkTopologyStrategy', 'datacenter1': '2', 'datacenter2': '1'}  AND durable_writes = true;
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo>
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker compose exec -T cassandra1 nodetool status solar_lr03_shmahailo
+Datacenter: datacenter1
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load       Tokens  Owns (effective)  Host ID                               Rack
+UN  172.20.0.3  75.23 KiB  16      100.0%            ad6751cb-c59d-4a7b-94a7-30e187699342  rack2
+UN  172.20.0.2  99.31 KiB  16      100.0%            b86fcb3f-07b2-43e9-a023-7628f2cff03a  rack1
+
+Datacenter: datacenter2
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load       Tokens  Owns (effective)  Host ID                               Rack
+UN  172.20.0.4  70.26 KiB  16      100.0%            2c63d74e-8826-4e51-8c3a-059a5a7c86e9  rack1
+
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker build -f Dockerfile.python -t cassandra-python-shmahailo-lr03 .
+[+] Building 1.2s (9/9) FINISHED                                                                                                    docker:desktop-linux
+ => [internal] load build definition from Dockerfile.python                                                                                         0.1s
+ => => transferring dockerfile: 191B                                                                                                                0.0s
+ => [internal] load metadata for docker.io/library/python:3.11-slim                                                                                 0.9s
+ => [internal] load .dockerignore                                                                                                                   0.0s
+ => => transferring context: 79B                                                                                                                    0.0s
+ => [1/4] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34                           0.0s
+ => => resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34                           0.0s
+ => [internal] load build context                                                                                                                   0.0s
+ => => transferring context: 68B                                                                                                                    0.0s
+ => CACHED [2/4] WORKDIR /app                                                                                                                       0.0s
+ => CACHED [3/4] COPY requirements.txt /tmp/requirements.txt                                                                                        0.0s
+ => CACHED [4/4] RUN python -m pip install --no-cache-dir -r /tmp/requirements.txt                                                                  0.0s
+ => exporting to image                                                                                                                              0.1s
+ => => exporting layers                                                                                                                             0.0s
+ => => exporting manifest sha256:d385a54109b15bf1bab34116eb91bf7ebcac318c42c49b3401a861989e4ee94e                                                   0.0s
+ => => exporting config sha256:3c8715f7168ab75ab4eb8d63b1f975048e1a395cc732c030d4a8b9fcd1a2e6ab                                                     0.0s
+ => => exporting attestation manifest sha256:43e4a28b5e68d1162df3de83c418cbbe90e02bf029936cccb5e7ffb2cd04d781                                       0.0s
+ => => exporting manifest list sha256:5fbd23a2c2cd48a23fb69144ea9fee256f4377c1e8076b23e1672ba9afee0d5b                                              0.0s
+ => => naming to docker.io/library/cassandra-python-shmahailo-lr03:latest                                                                           0.0s
+ => => unpacking to docker.io/library/cassandra-python-shmahailo-lr03:latest                                                                        0.0s
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker run --rm -v "$($PWD.Path):/app" cassandra-python-shmahailo-lr03 python -m unittest -v test_lr03
+test_benchmark_fake_session (test_lr03.BenchmarkTests.test_benchmark_fake_session) ... ok
+test_partition_plan (test_lr03.BenchmarkTests.test_partition_plan) ... ok
+test_queries (test_lr03.BenchmarkTests.test_queries) ... ok
+test_smoke_batches (test_lr03.BenchmarkTests.test_smoke_batches) ... ok
+test_aggregate (test_lr03.SolarTests.test_aggregate) ... ok
+test_deterministic (test_lr03.SolarTests.test_deterministic) ... ok
+test_percentile (test_lr03.SolarTests.test_percentile) ... ok
+test_physical_values (test_lr03.SolarTests.test_physical_values) ... ok
+test_population (test_lr03.SolarTests.test_population) ... ok
+test_single_partition_hour_batches (test_lr03.SolarTests.test_single_partition_hour_batches) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.125s
+
+OK
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker run --rm --name smoke-shmahailo-lr03 --network lr03_shmahailo_default -v "$($PWD.Path):/app" cassandra-python-shmahailo-lr03 python -u benchmark_shmahailo.py --smoke
+DATA: 2 devices x 1 days x 720 readings/day = 1,440 unique readings; same data in three raw tables
+KEYSPACE: solar_lr03_shmahailo_smoke | RF 2+1 | LOCAL_QUORUM
+LOAD telemetry_simple: 1,440 rows | concurrency=12 | fresh
+  telemetry_simple: 240/1,440 | 2,450 rows/s | 0.1 s
+  telemetry_simple: 300/1,440 | 2,885 rows/s | 0.1 s
+  telemetry_simple: 510/1,440 | 3,573 rows/s | 0.1 s
+  telemetry_simple: 660/1,440 | 4,259 rows/s | 0.2 s
+  telemetry_simple: 720/1,440 | 4,513 rows/s | 0.2 s
+  telemetry_simple: 900/1,440 | 4,621 rows/s | 0.2 s
+  telemetry_simple: 1,080/1,440 | 5,010 rows/s | 0.2 s
+  telemetry_simple: 1,200/1,440 | 5,534 rows/s | 0.2 s
+  telemetry_simple: 1,320/1,440 | 5,174 rows/s | 0.3 s
+  telemetry_simple: 1,440/1,440 | 5,372 rows/s | 0.3 s
+COMPLETE telemetry_simple: 1,440 rows | 5,304.1 rows/s | batch P95 82.430 ms
+LOAD telemetry_hourly: 1,440 rows | concurrency=12 | fresh
+  telemetry_hourly: 150/1,440 | 1,635 rows/s | 0.1 s
+  telemetry_hourly: 330/1,440 | 3,056 rows/s | 0.1 s
+  telemetry_hourly: 480/1,440 | 3,671 rows/s | 0.1 s
+  telemetry_hourly: 720/1,440 | 4,467 rows/s | 0.2 s
+  telemetry_hourly: 870/1,440 | 4,872 rows/s | 0.2 s
+  telemetry_hourly: 1,050/1,440 | 5,336 rows/s | 0.2 s
+  telemetry_hourly: 1,170/1,440 | 5,423 rows/s | 0.2 s
+  telemetry_hourly: 1,320/1,440 | 5,866 rows/s | 0.2 s
+  telemetry_hourly: 1,440/1,440 | 6,211 rows/s | 0.2 s
+COMPLETE telemetry_hourly: 1,440 rows | 6,124.1 rows/s | batch P95 82.290 ms
+LOAD telemetry_daily: 1,440 rows | concurrency=12 | fresh
+  telemetry_daily: 240/1,440 | 3,164 rows/s | 0.1 s
+  telemetry_daily: 390/1,440 | 3,960 rows/s | 0.1 s
+  telemetry_daily: 480/1,440 | 4,213 rows/s | 0.1 s
+  telemetry_daily: 600/1,440 | 4,489 rows/s | 0.1 s
+  telemetry_daily: 750/1,440 | 5,163 rows/s | 0.1 s
+  telemetry_daily: 870/1,440 | 5,676 rows/s | 0.2 s
+  telemetry_daily: 1,110/1,440 | 5,963 rows/s | 0.2 s
+  telemetry_daily: 1,260/1,440 | 6,710 rows/s | 0.2 s
+  telemetry_daily: 1,380/1,440 | 6,954 rows/s | 0.2 s
+  telemetry_daily: 1,440/1,440 | 7,227 rows/s | 0.2 s
+COMPLETE telemetry_daily: 1,440 rows | 7,125.6 rows/s | batch P95 58.918 ms
+LOAD hourly_aggregates: 48 rows | concurrency=12 | fresh
+  hourly_aggregates: 48/48 | 1,447 rows/s | 0.0 s
+COMPLETE hourly_aggregates: 48 rows | 1,423.1 rows/s | batch P95 20.028 ms
+ALL FOUR TABLE LOADS COMPLETED
+VERIFIED latest_hour: 3 trials per applicable schema
+VERIFIED latest_100: 3 trials per applicable schema
+VERIFIED range_6h: 3 trials per applicable schema
+VERIFIED daily_aggregation: 3 trials per applicable schema
+simple    latest_hour        requests= 1 rows= 30 avg=  6.879 ms p95=  7.232 ms p99=  7.233 ms
+simple    latest_100         requests= 1 rows=120 avg=  6.827 ms p95=  7.564 ms p99=  7.623 ms
+simple    range_6h           requests= 1 rows=180 avg=  5.617 ms p95=  5.872 ms p99=  5.887 ms
+simple    daily_aggregation  requests= 1 rows=720 avg= 15.051 ms p95= 16.930 ms p99= 17.032 ms
+hourly    latest_hour        requests= 1 rows= 30 avg=  6.847 ms p95=  7.192 ms p99=  7.207 ms
+hourly    latest_100         requests= 4 rows=120 avg= 19.716 ms p95= 20.206 ms p99= 20.228 ms
+hourly    range_6h           requests= 6 rows=180 avg= 23.087 ms p95= 27.524 ms p99= 28.023 ms
+hourly    daily_aggregation  requests=24 rows=720 avg= 86.597 ms p95= 89.234 ms p99= 89.382 ms
+daily     latest_hour        requests= 1 rows= 30 avg=  6.641 ms p95=  7.357 ms p99=  7.458 ms
+daily     latest_100         requests= 1 rows=120 avg=  7.134 ms p95=  7.906 ms p99=  7.945 ms
+daily     range_6h           requests= 1 rows=180 avg=  5.949 ms p95=  6.619 ms p99=  6.699 ms
+daily     daily_aggregation  requests= 1 rows=720 avg= 15.786 ms p95= 17.610 ms p99= 17.612 ms
+aggregate daily_aggregation  requests= 1 rows= 24 avg=  3.557 ms p95=  3.881 ms p99=  3.920 ms
+SUCCESS: sampled read results match deterministic source data in all schemas; daily aggregates verified.
+Results: /app/results_smoke
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> New-Item -ItemType Directory -Force results
+
+
+    Directory: C:\Projects\distributed-databases-labs\LR03_Shmahailo
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        18.12.2026     22:11                results
+
+
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker compose ps | Tee-Object -FilePath results/compose_status.txt
+NAME                        IMAGE              COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+cassandra1-shmahailo-lr03   cassandra:4.1.12   "docker-entrypoint.sΓÇª"   cassandra1   16 minutes ago   Up 16 minutes (healthy)   7000-7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp
+cassandra2-shmahailo-lr03   cassandra:4.1.12   "docker-entrypoint.sΓÇª"   cassandra2   15 minutes ago   Up 15 minutes (healthy)   7000-7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp
+cassandra3-shmahailo-lr03   cassandra:4.1.12   "docker-entrypoint.sΓÇª"   cassandra3   13 minutes ago   Up 13 minutes (healthy)   7000-7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker compose exec -T cassandra1 nodetool status solar_lr03_shmahailo | Tee-Object -FilePath results/cluster_status.txt
+Datacenter: datacenter1
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load       Tokens  Owns (effective)  Host ID                               Rack
+UN  172.20.0.3  89.24 KiB  16      100.0%            ad6751cb-c59d-4a7b-94a7-30e187699342  rack2
+UN  172.20.0.2  87.47 KiB  16      100.0%            b86fcb3f-07b2-43e9-a023-7628f2cff03a  rack1
+
+Datacenter: datacenter2
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load       Tokens  Owns (effective)  Host ID                               Rack
+UN  172.20.0.4  75.48 KiB  16      100.0%            2c63d74e-8826-4e51-8c3a-059a5a7c86e9  rack1
+
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker run --rm --name benchmark-shmahailo-lr03 --network lr03_shmahailo_default -v "$($PWD.Path):/app" cassandra-python-shmahailo-lr03 python -u benchmark_shmahailo.py --concurrency 12 --iterations 50 | Tee-Object -FilePath results/baseline_console.txt
+DATA: 50 devices x 30 days x 720 readings/day = 1,080,000 unique readings; same data in three raw tables
+KEYSPACE: solar_lr03_shmahailo | RF 2+1 | LOCAL_QUORUM
+LOAD telemetry_simple: 1,080,000 rows | concurrency=12 | fresh
+  telemetry_simple: 108,120/1,080,000 | 12,044 rows/s | 9.0 s
+  telemetry_simple: 216,180/1,080,000 | 12,331 rows/s | 17.5 s
+  telemetry_simple: 324,090/1,080,000 | 12,849 rows/s | 25.2 s
+  telemetry_simple: 432,090/1,080,000 | 13,017 rows/s | 33.2 s
+  telemetry_simple: 540,150/1,080,000 | 13,358 rows/s | 40.4 s
+  telemetry_simple: 648,210/1,080,000 | 13,602 rows/s | 47.7 s
+  telemetry_simple: 756,000/1,080,000 | 13,898 rows/s | 54.4 s
+  telemetry_simple: 864,000/1,080,000 | 14,007 rows/s | 61.7 s
+  telemetry_simple: 972,150/1,080,000 | 13,997 rows/s | 69.5 s
+  telemetry_simple: 1,080,000/1,080,000 | 13,975 rows/s | 77.3 s
+COMPLETE telemetry_simple: 1,080,000 rows | 13,974.5 rows/s | batch P95 44.936 ms
+LOAD telemetry_hourly: 1,080,000 rows | concurrency=12 | fresh
+  telemetry_hourly: 108,060/1,080,000 | 12,602 rows/s | 8.6 s
+  telemetry_hourly: 216,000/1,080,000 | 12,562 rows/s | 17.2 s
+  telemetry_hourly: 324,090/1,080,000 | 13,274 rows/s | 24.4 s
+  telemetry_hourly: 432,090/1,080,000 | 13,508 rows/s | 32.0 s
+  telemetry_hourly: 540,030/1,080,000 | 13,574 rows/s | 39.8 s
+  telemetry_hourly: 648,030/1,080,000 | 13,738 rows/s | 47.2 s
+  telemetry_hourly: 756,030/1,080,000 | 13,852 rows/s | 54.6 s
+  telemetry_hourly: 864,030/1,080,000 | 13,859 rows/s | 62.3 s
+  telemetry_hourly: 972,090/1,080,000 | 13,871 rows/s | 70.1 s
+  telemetry_hourly: 1,080,000/1,080,000 | 13,838 rows/s | 78.0 s
+COMPLETE telemetry_hourly: 1,080,000 rows | 13,837.9 rows/s | batch P95 45.055 ms
+LOAD telemetry_daily: 1,080,000 rows | concurrency=12 | fresh
+  telemetry_daily: 108,000/1,080,000 | 14,510 rows/s | 7.4 s
+  telemetry_daily: 216,030/1,080,000 | 14,771 rows/s | 14.6 s
+  telemetry_daily: 324,000/1,080,000 | 14,768 rows/s | 21.9 s
+  telemetry_daily: 432,030/1,080,000 | 14,668 rows/s | 29.5 s
+  telemetry_daily: 540,030/1,080,000 | 14,680 rows/s | 36.8 s
+  telemetry_daily: 648,300/1,080,000 | 14,587 rows/s | 44.4 s
+  telemetry_daily: 756,240/1,080,000 | 14,456 rows/s | 52.3 s
+  telemetry_daily: 864,000/1,080,000 | 13,903 rows/s | 62.1 s
+  telemetry_daily: 972,000/1,080,000 | 13,629 rows/s | 71.3 s
+  telemetry_daily: 1,080,000/1,080,000 | 13,110 rows/s | 82.4 s
+COMPLETE telemetry_daily: 1,080,000 rows | 13,109.3 rows/s | batch P95 47.304 ms
+LOAD hourly_aggregates: 36,000 rows | concurrency=12 | fresh
+  hourly_aggregates: 3,936/36,000 | 1,808 rows/s | 2.2 s
+  hourly_aggregates: 7,368/36,000 | 2,031 rows/s | 3.6 s
+  hourly_aggregates: 10,824/36,000 | 2,114 rows/s | 5.1 s
+  hourly_aggregates: 14,472/36,000 | 2,298 rows/s | 6.3 s
+  hourly_aggregates: 18,048/36,000 | 2,388 rows/s | 7.6 s
+  hourly_aggregates: 21,624/36,000 | 2,475 rows/s | 8.7 s
+  hourly_aggregates: 25,344/36,000 | 2,545 rows/s | 10.0 s
+  hourly_aggregates: 28,992/36,000 | 2,574 rows/s | 11.3 s
+  hourly_aggregates: 32,544/36,000 | 2,569 rows/s | 12.7 s
+  hourly_aggregates: 36,000/36,000 | 2,626 rows/s | 13.7 s
+COMPLETE hourly_aggregates: 36,000 rows | 2,626.1 rows/s | batch P95 141.953 ms
+ALL FOUR TABLE LOADS COMPLETED
+VERIFIED latest_hour: 50 trials per applicable schema
+VERIFIED latest_100: 50 trials per applicable schema
+VERIFIED range_6h: 50 trials per applicable schema
+VERIFIED daily_aggregation: 50 trials per applicable schema
+simple    latest_hour        requests= 1 rows= 30 avg=  3.272 ms p95=  6.607 ms p99= 13.094 ms
+simple    latest_100         requests= 1 rows=120 avg=  3.790 ms p95=  5.112 ms p99=  6.079 ms
+simple    range_6h           requests= 1 rows=180 avg=  4.240 ms p95=  5.154 ms p99= 14.439 ms
+simple    daily_aggregation  requests= 1 rows=720 avg=  9.145 ms p95= 11.082 ms p99= 14.459 ms
+hourly    latest_hour        requests= 1 rows= 30 avg=  2.643 ms p95=  3.154 ms p99=  3.994 ms
+hourly    latest_100         requests= 4 rows=120 avg=  9.988 ms p95= 13.777 ms p99= 15.388 ms
+hourly    range_6h           requests= 6 rows=180 avg= 12.266 ms p95= 15.728 ms p99= 16.473 ms
+hourly    daily_aggregation  requests=24 rows=720 avg= 45.545 ms p95= 55.591 ms p99= 60.165 ms
+daily     latest_hour        requests= 1 rows= 30 avg=  2.701 ms p95=  3.720 ms p99=  4.340 ms
+daily     latest_100         requests= 1 rows=120 avg=  3.752 ms p95=  4.946 ms p99=  6.698 ms
+daily     range_6h           requests= 1 rows=180 avg=  3.810 ms p95=  4.766 ms p99=  5.521 ms
+daily     daily_aggregation  requests= 1 rows=720 avg=  8.733 ms p95=  9.436 ms p99= 10.337 ms
+aggregate daily_aggregation  requests= 1 rows= 24 avg=  1.882 ms p95=  2.311 ms p99=  3.265 ms
+SUCCESS: sampled read results match deterministic source data in all schemas; daily aggregates verified.
+Results: /app/results
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo>

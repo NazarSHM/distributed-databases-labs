@@ -1,0 +1,5 @@
+ALERT read_p95_ms read_summary.csv/hourly/daily_aggregation: 55.590745 target <20
+ALERT read_p95_ms fanout_summary.csv/sequential/daily_aggregation: 65.419475 target <20
+ALERT read_p95_ms fanout_summary.csv/parallel/daily_aggregation: 21.964618 target <20
+QUALITY: 87 PASS; 3 ALERT; actual measured values preserved.
+This is an offline threshold check, not a continuously deployed alerting service.

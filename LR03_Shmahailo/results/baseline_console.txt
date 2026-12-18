@@ -1,0 +1,70 @@
+DATA: 50 devices x 30 days x 720 readings/day = 1,080,000 unique readings; same data in three raw tables
+KEYSPACE: solar_lr03_shmahailo | RF 2+1 | LOCAL_QUORUM
+LOAD telemetry_simple: 1,080,000 rows | concurrency=12 | fresh
+  telemetry_simple: 108,120/1,080,000 | 12,044 rows/s | 9.0 s
+  telemetry_simple: 216,180/1,080,000 | 12,331 rows/s | 17.5 s
+  telemetry_simple: 324,090/1,080,000 | 12,849 rows/s | 25.2 s
+  telemetry_simple: 432,090/1,080,000 | 13,017 rows/s | 33.2 s
+  telemetry_simple: 540,150/1,080,000 | 13,358 rows/s | 40.4 s
+  telemetry_simple: 648,210/1,080,000 | 13,602 rows/s | 47.7 s
+  telemetry_simple: 756,000/1,080,000 | 13,898 rows/s | 54.4 s
+  telemetry_simple: 864,000/1,080,000 | 14,007 rows/s | 61.7 s
+  telemetry_simple: 972,150/1,080,000 | 13,997 rows/s | 69.5 s
+  telemetry_simple: 1,080,000/1,080,000 | 13,975 rows/s | 77.3 s
+COMPLETE telemetry_simple: 1,080,000 rows | 13,974.5 rows/s | batch P95 44.936 ms
+LOAD telemetry_hourly: 1,080,000 rows | concurrency=12 | fresh
+  telemetry_hourly: 108,060/1,080,000 | 12,602 rows/s | 8.6 s
+  telemetry_hourly: 216,000/1,080,000 | 12,562 rows/s | 17.2 s
+  telemetry_hourly: 324,090/1,080,000 | 13,274 rows/s | 24.4 s
+  telemetry_hourly: 432,090/1,080,000 | 13,508 rows/s | 32.0 s
+  telemetry_hourly: 540,030/1,080,000 | 13,574 rows/s | 39.8 s
+  telemetry_hourly: 648,030/1,080,000 | 13,738 rows/s | 47.2 s
+  telemetry_hourly: 756,030/1,080,000 | 13,852 rows/s | 54.6 s
+  telemetry_hourly: 864,030/1,080,000 | 13,859 rows/s | 62.3 s
+  telemetry_hourly: 972,090/1,080,000 | 13,871 rows/s | 70.1 s
+  telemetry_hourly: 1,080,000/1,080,000 | 13,838 rows/s | 78.0 s
+COMPLETE telemetry_hourly: 1,080,000 rows | 13,837.9 rows/s | batch P95 45.055 ms
+LOAD telemetry_daily: 1,080,000 rows | concurrency=12 | fresh
+  telemetry_daily: 108,000/1,080,000 | 14,510 rows/s | 7.4 s
+  telemetry_daily: 216,030/1,080,000 | 14,771 rows/s | 14.6 s
+  telemetry_daily: 324,000/1,080,000 | 14,768 rows/s | 21.9 s
+  telemetry_daily: 432,030/1,080,000 | 14,668 rows/s | 29.5 s
+  telemetry_daily: 540,030/1,080,000 | 14,680 rows/s | 36.8 s
+  telemetry_daily: 648,300/1,080,000 | 14,587 rows/s | 44.4 s
+  telemetry_daily: 756,240/1,080,000 | 14,456 rows/s | 52.3 s
+  telemetry_daily: 864,000/1,080,000 | 13,903 rows/s | 62.1 s
+  telemetry_daily: 972,000/1,080,000 | 13,629 rows/s | 71.3 s
+  telemetry_daily: 1,080,000/1,080,000 | 13,110 rows/s | 82.4 s
+COMPLETE telemetry_daily: 1,080,000 rows | 13,109.3 rows/s | batch P95 47.304 ms
+LOAD hourly_aggregates: 36,000 rows | concurrency=12 | fresh
+  hourly_aggregates: 3,936/36,000 | 1,808 rows/s | 2.2 s
+  hourly_aggregates: 7,368/36,000 | 2,031 rows/s | 3.6 s
+  hourly_aggregates: 10,824/36,000 | 2,114 rows/s | 5.1 s
+  hourly_aggregates: 14,472/36,000 | 2,298 rows/s | 6.3 s
+  hourly_aggregates: 18,048/36,000 | 2,388 rows/s | 7.6 s
+  hourly_aggregates: 21,624/36,000 | 2,475 rows/s | 8.7 s
+  hourly_aggregates: 25,344/36,000 | 2,545 rows/s | 10.0 s
+  hourly_aggregates: 28,992/36,000 | 2,574 rows/s | 11.3 s
+  hourly_aggregates: 32,544/36,000 | 2,569 rows/s | 12.7 s
+  hourly_aggregates: 36,000/36,000 | 2,626 rows/s | 13.7 s
+COMPLETE hourly_aggregates: 36,000 rows | 2,626.1 rows/s | batch P95 141.953 ms
+ALL FOUR TABLE LOADS COMPLETED
+VERIFIED latest_hour: 50 trials per applicable schema
+VERIFIED latest_100: 50 trials per applicable schema
+VERIFIED range_6h: 50 trials per applicable schema
+VERIFIED daily_aggregation: 50 trials per applicable schema
+simple    latest_hour        requests= 1 rows= 30 avg=  3.272 ms p95=  6.607 ms p99= 13.094 ms
+simple    latest_100         requests= 1 rows=120 avg=  3.790 ms p95=  5.112 ms p99=  6.079 ms
+simple    range_6h           requests= 1 rows=180 avg=  4.240 ms p95=  5.154 ms p99= 14.439 ms
+simple    daily_aggregation  requests= 1 rows=720 avg=  9.145 ms p95= 11.082 ms p99= 14.459 ms
+hourly    latest_hour        requests= 1 rows= 30 avg=  2.643 ms p95=  3.154 ms p99=  3.994 ms
+hourly    latest_100         requests= 4 rows=120 avg=  9.988 ms p95= 13.777 ms p99= 15.388 ms
+hourly    range_6h           requests= 6 rows=180 avg= 12.266 ms p95= 15.728 ms p99= 16.473 ms
+hourly    daily_aggregation  requests=24 rows=720 avg= 45.545 ms p95= 55.591 ms p99= 60.165 ms
+daily     latest_hour        requests= 1 rows= 30 avg=  2.701 ms p95=  3.720 ms p99=  4.340 ms
+daily     latest_100         requests= 1 rows=120 avg=  3.752 ms p95=  4.946 ms p99=  6.698 ms
+daily     range_6h           requests= 1 rows=180 avg=  3.810 ms p95=  4.766 ms p99=  5.521 ms
+daily     daily_aggregation  requests= 1 rows=720 avg=  8.733 ms p95=  9.436 ms p99= 10.337 ms
+aggregate daily_aggregation  requests= 1 rows= 24 avg=  1.882 ms p95=  2.311 ms p99=  3.265 ms
+SUCCESS: sampled read results match deterministic source data in all schemas; daily aggregates verified.
+Results: /app/results

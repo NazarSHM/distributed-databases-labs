@@ -1,0 +1,11 @@
+solar_lr03_shmahailo/hourly_aggregates histograms
+Percentile      Read Latency     Write Latency          SSTables    Partition Size        Cell Count
+                    (micros)          (micros)                             (bytes)                  
+50%                     0.00              0.00              0.00              1597               124
+75%                     0.00              0.00              0.00              1597               124
+95%                     0.00              0.00              0.00              1597               124
+98%                     0.00              0.00              0.00              1597               124
+99%                     0.00              0.00              0.00              1597               124
+Min                     0.00              0.00              0.00              1332               104
+Max                     0.00              0.00              0.00              1597               124
+

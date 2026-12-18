@@ -1,0 +1,7 @@
+{
+  "configured_ttl_s": 10,
+  "initial_remaining_ttl_s": 10,
+  "after_expiry_row": null,
+  "expired": true,
+  "table": "solar_lr03_ops_shmahailo.ttl_probe"
+}

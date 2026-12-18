@@ -1,0 +1,16 @@
+{
+  "source": "solar_lr03_shmahailo.telemetry_daily",
+  "device_id": "SOLAR_KV_001",
+  "day": "2026-11-19",
+  "backup_file": "logical_backup_daily.jsonl",
+  "backup_rows": 720,
+  "backup_bytes": 63442,
+  "backup_sha256": "ca2f4fa66aa0ebddc9aed1a41db9a3e422ca8a39362af8db1210794118f49e89",
+  "restore_target": "solar_lr03_ops_shmahailo.restored_daily",
+  "restore_id": "099316c09bdc4257bef39eeab02824a8",
+  "restored_rows": 720,
+  "restore_sha256": "ca2f4fa66aa0ebddc9aed1a41db9a3e422ca8a39362af8db1210794118f49e89",
+  "elapsed_s_including_verification": 0.176371,
+  "verified": true,
+  "scope": "one complete source partition (720 rows), logical restore"
+}

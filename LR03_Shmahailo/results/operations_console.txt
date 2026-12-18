@@ -1,0 +1,15 @@
+CONSISTENCY write ONE           p50=1.533 p95=2.156 ms | verified 50/50
+CONSISTENCY write LOCAL_ONE     p50=1.505 p95=2.599 ms | verified 50/50
+CONSISTENCY write QUORUM        p50=2.140 p95=3.024 ms | verified 50/50
+CONSISTENCY write LOCAL_QUORUM  p50=2.313 p95=2.910 ms | verified 50/50
+CONSISTENCY write ALL           p50=2.306 p95=3.270 ms | verified 50/50
+CONSISTENCY write EACH_QUORUM   p50=2.269 p95=3.521 ms | verified 50/50
+CONSISTENCY read  ONE           p50=1.303 p95=1.996 ms | verified 50/50
+CONSISTENCY read  LOCAL_ONE     p50=1.276 p95=2.289 ms | verified 50/50
+CONSISTENCY read  QUORUM        p50=1.934 p95=3.016 ms | verified 50/50
+CONSISTENCY read  LOCAL_QUORUM  p50=2.094 p95=3.194 ms | verified 50/50
+CONSISTENCY read  ALL           p50=2.499 p95=3.316 ms | verified 50/50
+BACKUP AND RESTORE: 720/720 exact records | SHA256 ca2f4fa66aa0ebddc9aed1a41db9a3e422ca8a39362af8db1210794118f49e89
+DC2 REPLICA VERIFIED: datacenter2/rack1 | marker + 720 restored and 720 original rows | matching SHA256
+TTL VERIFIED: initial 10s, row absent after expiry
+SUCCESS: consistency levels, backup/restore, remote DC replication, TTL.

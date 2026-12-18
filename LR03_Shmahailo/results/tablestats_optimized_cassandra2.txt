@@ -1,0 +1,282 @@
+Total number of tables: 54
+----------------
+Keyspace : solar_lr03_shmahailo
+	Read Count: 111744
+	Read Latency: 0.39662562643184424 ms
+	Write Count: 3240000
+	Write Latency: 0.0038405055555555557 ms
+	Pending Flushes: 0
+		Table: hourly_aggregates
+		SSTable count: 1
+		Old SSTable count: 0
+		Space used (live): 1177823
+		Space used (total): 1177823
+		Space used by snapshots (total): 0
+		Off heap memory used (total): 3320
+		SSTable Compression Ratio: 0.5339023740931953
+		Number of partitions (estimate): 1500
+		Memtable cell count: 0
+		Memtable data size: 0
+		Memtable off heap memory used: 0
+		Memtable switch count: 0
+		Speculative retries: 0
+		Local read count: 0
+		Local read latency: NaN ms
+		Local write count: 0
+		Local write latency: NaN ms
+		Pending flushes: 0
+		Percent repaired: 0.0
+		Bytes repaired: 0.000KiB
+		Bytes unrepaired: 2.006MiB
+		Bytes pending repair: 0.000KiB
+		Bloom filter false positives: 0
+		Bloom filter false ratio: 0.00000
+		Bloom filter space used: 1888
+		Bloom filter off heap memory used: 1880
+		Index summary off heap memory used: 408
+		Compression metadata off heap memory used: 1032
+		Compacted partition minimum bytes: 1332
+		Compacted partition maximum bytes: 1597
+		Compacted partition mean bytes: 1597
+		Average live cells per slice (last five minutes): NaN
+		Maximum live cells per slice (last five minutes): 0
+		Average tombstones per slice (last five minutes): NaN
+		Maximum tombstones per slice (last five minutes): 0
+		Dropped Mutations: 0
+		Droppable tombstone ratio: 0.00000
+
+		Table: mv_hourly_by_cloud
+		SSTable count: 2
+		Old SSTable count: 0
+		Space used (live): 25774633
+		Space used (total): 25774633
+		Space used by snapshots (total): 0
+		Off heap memory used (total): 83108
+		SSTable Compression Ratio: 0.44428615818742034
+		Number of partitions (estimate): 36332
+		Memtable cell count: 0
+		Memtable data size: 0
+		Memtable off heap memory used: 0
+		Memtable switch count: 11
+		Speculative retries: 0
+		Local read count: 52
+		Local read latency: 0.316 ms
+		Local write count: 1080000
+		Local write latency: 0.002 ms
+		Pending flushes: 0
+		Percent repaired: 0.0
+		Bytes repaired: 0.000KiB
+		Bytes unrepaired: 52.553MiB
+		Bytes pending repair: 0.000KiB
+		Bloom filter false positives: 1
+		Bloom filter false ratio: 0.01111
+		Bloom filter space used: 45488
+		Bloom filter off heap memory used: 45472
+		Index summary off heap memory used: 10716
+		Compression metadata off heap memory used: 26920
+		Compacted partition minimum bytes: 125
+		Compacted partition maximum bytes: 1597
+		Compacted partition mean bytes: 1597
+		Average live cells per slice (last five minutes): 10.75609756097561
+		Maximum live cells per slice (last five minutes): 35
+		Average tombstones per slice (last five minutes): 1.0
+		Maximum tombstones per slice (last five minutes): 1
+		Dropped Mutations: 0
+		Droppable tombstone ratio: 0.00000
+
+		Table: mv_hourly_by_irradiance
+		SSTable count: 1
+		Old SSTable count: 0
+		Space used (live): 26644681
+		Space used (total): 26644681
+		Space used by snapshots (total): 0
+		Off heap memory used (total): 83060
+		SSTable Compression Ratio: 0.4602831155537202
+		Number of partitions (estimate): 36332
+		Memtable cell count: 0
+		Memtable data size: 0
+		Memtable off heap memory used: 0
+		Memtable switch count: 10
+		Speculative retries: 0
+		Local read count: 52
+		Local read latency: 0.497 ms
+		Local write count: 1080000
+		Local write latency: 0.003 ms
+		Pending flushes: 0
+		Percent repaired: 0.0
+		Bytes repaired: 0.000KiB
+		Bytes unrepaired: 52.553MiB
+		Bytes pending repair: 0.000KiB
+		Bloom filter false positives: 0
+		Bloom filter false ratio: 0.00000
+		Bloom filter space used: 45432
+		Bloom filter off heap memory used: 45424
+		Index summary off heap memory used: 10716
+		Compression metadata off heap memory used: 26920
+		Compacted partition minimum bytes: 1332
+		Compacted partition maximum bytes: 1597
+		Compacted partition mean bytes: 1597
+		Average live cells per slice (last five minutes): 18.77777777777778
+		Maximum live cells per slice (last five minutes): 35
+		Average tombstones per slice (last five minutes): 1.0
+		Maximum tombstones per slice (last five minutes): 1
+		Dropped Mutations: 0
+		Droppable tombstone ratio: 0.00000
+
+		Table: telemetry_daily
+		SSTable count: 2
+		Old SSTable count: 0
+		Space used (live): 49051483
+		Space used (total): 49051483
+		Space used by snapshots (total): 0
+		Off heap memory used (total): 55234
+		SSTable Compression Ratio: 0.4508370340647021
+		Number of partitions (estimate): 1502
+		Memtable cell count: 0
+		Memtable data size: 0
+		Memtable off heap memory used: 0
+		Memtable switch count: 0
+		Speculative retries: 0
+		Local read count: 0
+		Local read latency: NaN ms
+		Local write count: 0
+		Local write latency: NaN ms
+		Pending flushes: 0
+		Percent repaired: 0.0
+		Bytes repaired: 0.000KiB
+		Bytes unrepaired: 103.290MiB
+		Bytes pending repair: 0.000KiB
+		Bloom filter false positives: 0
+		Bloom filter false ratio: 0.00000
+		Bloom filter space used: 1912
+		Bloom filter off heap memory used: 1896
+		Index summary off heap memory used: 442
+		Compression metadata off heap memory used: 52896
+		Compacted partition minimum bytes: 2760
+		Compacted partition maximum bytes: 88148
+		Compacted partition mean bytes: 74229
+		Average live cells per slice (last five minutes): NaN
+		Maximum live cells per slice (last five minutes): 0
+		Average tombstones per slice (last five minutes): NaN
+		Maximum tombstones per slice (last five minutes): 0
+		Dropped Mutations: 0
+		Droppable tombstone ratio: 0.00000
+
+		Table (index): telemetry_hourly.hourly_weather_idx
+		SSTable count: 2
+		Old SSTable count: 0
+		Space used (live): 8170302
+		Space used (total): 8170302
+		Space used by snapshots (total): 0
+		Off heap memory used (total): 23002
+		SSTable Compression Ratio: 0.1718933191493564
+		Number of partitions (estimate): 2
+		Memtable cell count: 0
+		Memtable data size: 0
+		Memtable off heap memory used: 0
+		Memtable switch count: 1
+		Speculative retries: 0
+		Local read count: 0
+		Local read latency: NaN ms
+		Local write count: 1080000
+		Local write latency: 0.007 ms
+		Pending flushes: 0
+		Percent repaired: 0.0
+		Bytes repaired: 0.000KiB
+		Bytes unrepaired: 44.810MiB
+		Bytes pending repair: 0.000KiB
+		Bloom filter false positives: 0
+		Bloom filter false ratio: 0.00000
+		Bloom filter space used: 32
+		Bloom filter off heap memory used: 16
+		Index summary off heap memory used: 34
+		Compression metadata off heap memory used: 22952
+		Compacted partition minimum bytes: 2346800
+		Compacted partition maximum bytes: 30130992
+		Compacted partition mean bytes: 13621355
+		Average live cells per slice (last five minutes): NaN
+		Maximum live cells per slice (last five minutes): 0
+		Average tombstones per slice (last five minutes): NaN
+		Maximum tombstones per slice (last five minutes): 0
+		Dropped Mutations: 0
+		Droppable tombstone ratio: 0.00000
+
+		Table: telemetry_hourly
+		SSTable count: 2
+		Old SSTable count: 0
+		Space used (live): 53478597
+		Space used (total): 53478597
+		Space used by snapshots (total): 0
+		Off heap memory used (total): 109778
+		SSTable Compression Ratio: 0.47530710895979406
+		Number of partitions (estimate): 36332
+		Memtable cell count: 0
+		Memtable data size: 0
+		Memtable off heap memory used: 0
+		Memtable switch count: 5
+		Speculative retries: 0
+		Local read count: 111640
+		Local read latency: 0.365 ms
+		Local write count: 0
+		Local write latency: NaN ms
+		Pending flushes: 0
+		Percent repaired: 0.0
+		Bytes repaired: 0.000KiB
+		Bytes unrepaired: 104.665MiB
+		Bytes pending repair: 0.000KiB
+		Bloom filter false positives: 715
+		Bloom filter false ratio: 0.00327
+		Bloom filter space used: 45432
+		Bloom filter off heap memory used: 45416
+		Index summary off heap memory used: 10754
+		Compression metadata off heap memory used: 53608
+		Compacted partition minimum bytes: 2760
+		Compacted partition maximum bytes: 3311
+		Compacted partition mean bytes: 3311
+		Average live cells per slice (last five minutes): 34.97223618792246
+		Maximum live cells per slice (last five minutes): 35
+		Average tombstones per slice (last five minutes): 1.0
+		Maximum tombstones per slice (last five minutes): 1
+		Dropped Mutations: 0
+		Droppable tombstone ratio: 0.00000
+
+		Table: telemetry_simple
+		SSTable count: 2
+		Old SSTable count: 0
+		Space used (live): 48782743
+		Space used (total): 48782743
+		Space used by snapshots (total): 0
+		Off heap memory used (total): 53008
+		SSTable Compression Ratio: 0.4495657370130395
+		Number of partitions (estimate): 50
+		Memtable cell count: 0
+		Memtable data size: 0
+		Memtable off heap memory used: 0
+		Memtable switch count: 0
+		Speculative retries: 0
+		Local read count: 0
+		Local read latency: NaN ms
+		Local write count: 0
+		Local write latency: NaN ms
+		Pending flushes: 0
+		Percent repaired: 0.0
+		Bytes repaired: 0.000KiB
+		Bytes unrepaired: 103.239MiB
+		Bytes pending repair: 0.000KiB
+		Bloom filter false positives: 0
+		Bloom filter false ratio: 0.00000
+		Bloom filter space used: 96
+		Bloom filter off heap memory used: 80
+		Index summary off heap memory used: 48
+		Compression metadata off heap memory used: 52880
+		Compacted partition minimum bytes: 315853
+		Compacted partition maximum bytes: 2346799
+		Compacted partition mean bytes: 2300546
+		Average live cells per slice (last five minutes): NaN
+		Maximum live cells per slice (last five minutes): 0
+		Average tombstones per slice (last five minutes): NaN
+		Maximum tombstones per slice (last five minutes): 0
+		Dropped Mutations: 0
+		Droppable tombstone ratio: 0.00000
+
+----------------

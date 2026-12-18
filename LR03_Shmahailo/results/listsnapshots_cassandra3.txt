@@ -1,0 +1,9 @@
+Snapshot Details: 
+Snapshot name                 Keyspace name        Column family name True size Size on disk Creation time            Expiration time
+lr03_baseline_20261218_223355 solar_lr03_shmahailo hourly_aggregates  1.25 KiB  1.13 MiB     2026-12-18T20:34:02.219Z                
+lr03_baseline_20261218_223355 solar_lr03_shmahailo telemetry_simple   1.33 KiB  46.52 MiB    2026-12-18T20:34:02.219Z                
+lr03_baseline_20261218_223355 solar_lr03_shmahailo telemetry_daily    1.38 KiB  46.79 MiB    2026-12-18T20:34:02.219Z                
+lr03_baseline_20261218_223355 solar_lr03_shmahailo telemetry_hourly   1.37 KiB  50.99 MiB    2026-12-18T20:34:02.219Z                
+
+Total TrueDiskSpaceUsed: 0 bytes
+

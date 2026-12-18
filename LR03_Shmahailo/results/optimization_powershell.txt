@@ -1,0 +1,271 @@
+
+Datacenter: datacenter2
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load       Tokens  Owns (effective)  Host ID                               Rack
+UN  172.20.0.4  75.48 KiB  16      100.0%            2c63d74e-8826-4e51-8c3a-059a5a7c86e9  rack1
+
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker run --rm --name benchmark-shmahailo-lr03 --network lr03_shmahailo_default -v "$($PWD.Path):/app" cassandra-python-shmahailo-lr03 python -u benchmark_shmahailo.py --concurrency 12 --iterations 50 | Tee-Object -FilePath results/baseline_console.txt
+DATA: 50 devices x 30 days x 720 readings/day = 1,080,000 unique readings; same data in three raw tables
+KEYSPACE: solar_lr03_shmahailo | RF 2+1 | LOCAL_QUORUM
+LOAD telemetry_simple: 1,080,000 rows | concurrency=12 | fresh
+  telemetry_simple: 108,120/1,080,000 | 12,044 rows/s | 9.0 s
+  telemetry_simple: 216,180/1,080,000 | 12,331 rows/s | 17.5 s
+  telemetry_simple: 324,090/1,080,000 | 12,849 rows/s | 25.2 s
+  telemetry_simple: 432,090/1,080,000 | 13,017 rows/s | 33.2 s
+  telemetry_simple: 540,150/1,080,000 | 13,358 rows/s | 40.4 s
+  telemetry_simple: 648,210/1,080,000 | 13,602 rows/s | 47.7 s
+  telemetry_simple: 756,000/1,080,000 | 13,898 rows/s | 54.4 s
+  telemetry_simple: 864,000/1,080,000 | 14,007 rows/s | 61.7 s
+  telemetry_simple: 972,150/1,080,000 | 13,997 rows/s | 69.5 s
+  telemetry_simple: 1,080,000/1,080,000 | 13,975 rows/s | 77.3 s
+COMPLETE telemetry_simple: 1,080,000 rows | 13,974.5 rows/s | batch P95 44.936 ms
+LOAD telemetry_hourly: 1,080,000 rows | concurrency=12 | fresh
+  telemetry_hourly: 108,060/1,080,000 | 12,602 rows/s | 8.6 s
+  telemetry_hourly: 216,000/1,080,000 | 12,562 rows/s | 17.2 s
+  telemetry_hourly: 324,090/1,080,000 | 13,274 rows/s | 24.4 s
+  telemetry_hourly: 432,090/1,080,000 | 13,508 rows/s | 32.0 s
+  telemetry_hourly: 540,030/1,080,000 | 13,574 rows/s | 39.8 s
+  telemetry_hourly: 648,030/1,080,000 | 13,738 rows/s | 47.2 s
+  telemetry_hourly: 756,030/1,080,000 | 13,852 rows/s | 54.6 s
+  telemetry_hourly: 864,030/1,080,000 | 13,859 rows/s | 62.3 s
+  telemetry_hourly: 972,090/1,080,000 | 13,871 rows/s | 70.1 s
+  telemetry_hourly: 1,080,000/1,080,000 | 13,838 rows/s | 78.0 s
+COMPLETE telemetry_hourly: 1,080,000 rows | 13,837.9 rows/s | batch P95 45.055 ms
+LOAD telemetry_daily: 1,080,000 rows | concurrency=12 | fresh
+  telemetry_daily: 108,000/1,080,000 | 14,510 rows/s | 7.4 s
+  telemetry_daily: 216,030/1,080,000 | 14,771 rows/s | 14.6 s
+  telemetry_daily: 324,000/1,080,000 | 14,768 rows/s | 21.9 s
+  telemetry_daily: 432,030/1,080,000 | 14,668 rows/s | 29.5 s
+  telemetry_daily: 540,030/1,080,000 | 14,680 rows/s | 36.8 s
+  telemetry_daily: 648,300/1,080,000 | 14,587 rows/s | 44.4 s
+  telemetry_daily: 756,240/1,080,000 | 14,456 rows/s | 52.3 s
+  telemetry_daily: 864,000/1,080,000 | 13,903 rows/s | 62.1 s
+  telemetry_daily: 972,000/1,080,000 | 13,629 rows/s | 71.3 s
+  telemetry_daily: 1,080,000/1,080,000 | 13,110 rows/s | 82.4 s
+COMPLETE telemetry_daily: 1,080,000 rows | 13,109.3 rows/s | batch P95 47.304 ms
+LOAD hourly_aggregates: 36,000 rows | concurrency=12 | fresh
+  hourly_aggregates: 3,936/36,000 | 1,808 rows/s | 2.2 s
+  hourly_aggregates: 7,368/36,000 | 2,031 rows/s | 3.6 s
+  hourly_aggregates: 10,824/36,000 | 2,114 rows/s | 5.1 s
+  hourly_aggregates: 14,472/36,000 | 2,298 rows/s | 6.3 s
+  hourly_aggregates: 18,048/36,000 | 2,388 rows/s | 7.6 s
+  hourly_aggregates: 21,624/36,000 | 2,475 rows/s | 8.7 s
+  hourly_aggregates: 25,344/36,000 | 2,545 rows/s | 10.0 s
+  hourly_aggregates: 28,992/36,000 | 2,574 rows/s | 11.3 s
+  hourly_aggregates: 32,544/36,000 | 2,569 rows/s | 12.7 s
+  hourly_aggregates: 36,000/36,000 | 2,626 rows/s | 13.7 s
+COMPLETE hourly_aggregates: 36,000 rows | 2,626.1 rows/s | batch P95 141.953 ms
+ALL FOUR TABLE LOADS COMPLETED
+VERIFIED latest_hour: 50 trials per applicable schema
+VERIFIED latest_100: 50 trials per applicable schema
+VERIFIED range_6h: 50 trials per applicable schema
+VERIFIED daily_aggregation: 50 trials per applicable schema
+simple    latest_hour        requests= 1 rows= 30 avg=  3.272 ms p95=  6.607 ms p99= 13.094 ms
+simple    latest_100         requests= 1 rows=120 avg=  3.790 ms p95=  5.112 ms p99=  6.079 ms
+simple    range_6h           requests= 1 rows=180 avg=  4.240 ms p95=  5.154 ms p99= 14.439 ms
+simple    daily_aggregation  requests= 1 rows=720 avg=  9.145 ms p95= 11.082 ms p99= 14.459 ms
+hourly    latest_hour        requests= 1 rows= 30 avg=  2.643 ms p95=  3.154 ms p99=  3.994 ms
+hourly    latest_100         requests= 4 rows=120 avg=  9.988 ms p95= 13.777 ms p99= 15.388 ms
+hourly    range_6h           requests= 6 rows=180 avg= 12.266 ms p95= 15.728 ms p99= 16.473 ms
+hourly    daily_aggregation  requests=24 rows=720 avg= 45.545 ms p95= 55.591 ms p99= 60.165 ms
+daily     latest_hour        requests= 1 rows= 30 avg=  2.701 ms p95=  3.720 ms p99=  4.340 ms
+daily     latest_100         requests= 1 rows=120 avg=  3.752 ms p95=  4.946 ms p99=  6.698 ms
+daily     range_6h           requests= 1 rows=180 avg=  3.810 ms p95=  4.766 ms p99=  5.521 ms
+daily     daily_aggregation  requests= 1 rows=720 avg=  8.733 ms p95=  9.436 ms p99= 10.337 ms
+aggregate daily_aggregation  requests= 1 rows= 24 avg=  1.882 ms p95=  2.311 ms p99=  3.265 ms
+SUCCESS: sampled read results match deterministic source data in all schemas; daily aggregates verified.
+Results: /app/results
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> .\collect_stats.ps1 -Phase baseline
+SUCCESS: baseline SSTable metrics and histograms saved.
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> .\snapshot_baseline.ps1
+Requested creating snapshot(s) for [solar_lr03_shmahailo] with snapshot name [lr03_baseline_20261218_223355] and options {skipFlush=false}
+Snapshot directory: lr03_baseline_20261218_223355
+Snapshot Details:
+Snapshot name                 Keyspace name        Column family name True size Size on disk Creation time            Expiration time
+lr03_baseline_20261218_223355 solar_lr03_shmahailo telemetry_simple   1.33 KiB  46.52 MiB    2026-12-18T20:33:56.522Z
+lr03_baseline_20261218_223355 solar_lr03_shmahailo telemetry_daily    1.38 KiB  46.78 MiB    2026-12-18T20:33:56.522Z
+lr03_baseline_20261218_223355 solar_lr03_shmahailo hourly_aggregates  1.23 KiB  1.12 MiB     2026-12-18T20:33:56.522Z
+lr03_baseline_20261218_223355 solar_lr03_shmahailo telemetry_hourly   1.35 KiB  50.99 MiB    2026-12-18T20:33:56.522Z
+
+Total TrueDiskSpaceUsed: 0 bytes
+
+Requested creating snapshot(s) for [solar_lr03_shmahailo] with snapshot name [lr03_baseline_20261218_223355] and options {skipFlush=false}
+Snapshot directory: lr03_baseline_20261218_223355
+Snapshot Details:
+Snapshot name                 Keyspace name        Column family name True size Size on disk Creation time            Expiration time
+lr03_baseline_20261218_223355 solar_lr03_shmahailo telemetry_simple   1.33 KiB  46.52 MiB    2026-12-18T20:33:59.338Z
+lr03_baseline_20261218_223355 solar_lr03_shmahailo hourly_aggregates  1.23 KiB  1.12 MiB     2026-12-18T20:33:59.338Z
+lr03_baseline_20261218_223355 solar_lr03_shmahailo telemetry_daily    1.36 KiB  46.78 MiB    2026-12-18T20:33:59.338Z
+lr03_baseline_20261218_223355 solar_lr03_shmahailo telemetry_hourly   1.37 KiB  51 MiB       2026-12-18T20:33:59.338Z
+
+Total TrueDiskSpaceUsed: 0 bytes
+
+Requested creating snapshot(s) for [solar_lr03_shmahailo] with snapshot name [lr03_baseline_20261218_223355] and options {skipFlush=false}
+Snapshot directory: lr03_baseline_20261218_223355
+Snapshot Details:
+Snapshot name                 Keyspace name        Column family name True size Size on disk Creation time            Expiration time
+lr03_baseline_20261218_223355 solar_lr03_shmahailo hourly_aggregates  1.25 KiB  1.13 MiB     2026-12-18T20:34:02.219Z
+lr03_baseline_20261218_223355 solar_lr03_shmahailo telemetry_simple   1.33 KiB  46.52 MiB    2026-12-18T20:34:02.219Z
+lr03_baseline_20261218_223355 solar_lr03_shmahailo telemetry_daily    1.38 KiB  46.79 MiB    2026-12-18T20:34:02.219Z
+lr03_baseline_20261218_223355 solar_lr03_shmahailo telemetry_hourly   1.37 KiB  50.99 MiB    2026-12-18T20:34:02.219Z
+
+Total TrueDiskSpaceUsed: 0 bytes
+
+SUCCESS: snapshot lr03_baseline_20261218_223355 created on all 3 nodes; local volume backup.
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> .\prepare_mv.ps1
+[+] copy 1/1
+ ✔ cassandra1-shmahailo-lr03 Copied enable_mv.sh to cassandra1-shmahailo-lr03:/tmp/enable_mv.sh                                                      0.0s
+materialized_views_enabled: true
+[+] restart 0/1
+ - Container cassandra1-shmahailo-lr03 Restarting                                                                                                    3.6s
+[+] up 1/1
+ ✔ Container cassandra1-shmahailo-lr03 Healthy                                                                                                      27.0s
+[+] copy 1/1
+ ✔ cassandra2-shmahailo-lr03 Copied enable_mv.sh to cassandra2-shmahailo-lr03:/tmp/enable_mv.sh                                                      0.0s
+materialized_views_enabled: true
+[+] restart 0/1
+ - Container cassandra2-shmahailo-lr03 Restarting                                                                                                    3.5s
+[+] up 1/1
+ ✔ Container cassandra2-shmahailo-lr03 Healthy                                                                                                      21.5s
+[+] copy 1/1
+ ✔ cassandra3-shmahailo-lr03 Copied enable_mv.sh to cassandra3-shmahailo-lr03:/tmp/enable_mv.sh                                                      0.0s
+materialized_views_enabled: true
+[+] restart 0/1
+ - Container cassandra3-shmahailo-lr03 Restarting                                                                                                    3.5s
+[+] up 1/1
+ ✔ Container cassandra3-shmahailo-lr03 Healthy                                                                                                      22.0s
+Datacenter: datacenter1
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load        Tokens  Owns (effective)  Host ID                               Rack
+UN  172.20.0.3  145.83 MiB  16      100.0%            ad6751cb-c59d-4a7b-94a7-30e187699342  rack2
+UN  172.20.0.2  145.78 MiB  16      100.0%            b86fcb3f-07b2-43e9-a023-7628f2cff03a  rack1
+
+Datacenter: datacenter2
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address     Load        Tokens  Owns (effective)  Host ID                               Rack
+UN  172.20.0.4  145.81 MiB  16      100.0%            2c63d74e-8826-4e51-8c3a-059a5a7c86e9  rack1
+
+Check all three nodes are UN before creating views.
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> .\build_optimization.ps1
+DDL ACCEPTED: irradiance | 1.902s | Index/view build is asynchronous; wait and verify before reading.
+solar_lr03_shmahailo.mv_hourly_by_irradiance has not finished building; node status is below.
+
+Host        Info
+/172.20.0.2 STARTED
+/172.20.0.4 STARTED
+/172.20.0.3 STARTED
+solar_lr03_shmahailo.mv_hourly_by_irradiance has not finished building; node status is below.
+
+Host        Info
+/172.20.0.2 STARTED
+/172.20.0.4 STARTED
+/172.20.0.3 STARTED
+solar_lr03_shmahailo.mv_hourly_by_irradiance has finished building
+DDL ACCEPTED: cloud | 1.175s | Index/view build is asynchronous; wait and verify before reading.
+solar_lr03_shmahailo.mv_hourly_by_cloud has not finished building; node status is below.
+
+Host        Info
+/172.20.0.2 STARTED
+/172.20.0.4 STARTED
+/172.20.0.3 STARTED
+solar_lr03_shmahailo.mv_hourly_by_cloud has not finished building; node status is below.
+
+Host        Info
+/172.20.0.2 STARTED
+/172.20.0.4 STARTED
+/172.20.0.3 STARTED
+solar_lr03_shmahailo.mv_hourly_by_cloud has finished building
+DDL ACCEPTED: index | 0.798s | Index/view build is asynchronous; wait and verify before reading.
+[+] copy 1/1
+ ✔ cassandra1-shmahailo-lr03 Copied index_status.cql to cassandra1-shmahailo-lr03:/tmp/index_status.cql                                              0.0s
+[+] copy 1/1
+ ✔ cassandra2-shmahailo-lr03 Copied index_status.cql to cassandra2-shmahailo-lr03:/tmp/index_status.cql                                              0.0s
+[+] copy 1/1
+ ✔ cassandra3-shmahailo-lr03 Copied index_status.cql to cassandra3-shmahailo-lr03:/tmp/index_status.cql                                              0.0s
+
+ table_name | index_name
+------------+------------
+
+
+(0 rows)
+
+ table_name | index_name
+------------+------------
+
+
+(0 rows)
+
+ table_name | index_name
+------------+------------
+
+
+(0 rows)
+
+ table_name           | index_name
+----------------------+--------------------
+ solar_lr03_shmahailo | hourly_weather_idx
+
+(1 rows)
+
+ table_name           | index_name
+----------------------+--------------------
+ solar_lr03_shmahailo | hourly_weather_idx
+
+(1 rows)
+
+ table_name           | index_name
+----------------------+--------------------
+ solar_lr03_shmahailo | hourly_weather_idx
+
+(1 rows)
+SUCCESS: both views built and index marked built on all nodes.
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker run --rm --name optimize-shmahailo-lr03 --network lr03_shmahailo_default -v "$($PWD.Path):/app" cassandra-python-shmahailo-lr03 python -u optimize_shmahailo.py --iterations 50 --concurrency 8 | Tee-Object -FilePath results/optimization_console.txt
+VERIFIED FILTER: high_irradiance, 50 iterations/method
+VERIFIED FILTER: clear_weather, 50 iterations/method
+high_irradiance  allow_filtering    p50=  3.943 p95=  5.620 ms speedup=1.000x
+high_irradiance  materialized_view  p50=  4.296 p95=  5.854 ms speedup=0.918x
+clear_weather    allow_filtering    p50=  3.463 p95=  4.259 ms speedup=1.000x
+clear_weather    materialized_view  p50=  3.289 p95=  4.281 ms speedup=1.053x
+clear_weather    secondary_index    p50=  4.039 p95=  7.400 ms speedup=0.858x
+VERIFIED FANOUT: latest_100
+VERIFIED FANOUT: range_6h
+VERIFIED FANOUT: daily_aggregation
+latest_100         sequential p50=10.925 p95=13.884 ms speedup=1.000x
+latest_100         parallel   p50=5.484 p95=7.233 ms speedup=1.992x
+range_6h           sequential p50=15.658 p95=18.527 ms speedup=1.000x
+range_6h           parallel   p50=5.722 p95=7.672 ms speedup=2.736x
+daily_aggregation  sequential p50=52.137 p95=65.419 ms speedup=1.000x
+daily_aggregation  parallel   p50=17.895 p95=21.965 ms speedup=2.914x
+SUCCESS: all sampled optimization results match deterministic source data.
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> .\collect_stats.ps1 -Phase optimized
+SUCCESS: optimized SSTable metrics and histograms saved.
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker run --rm --name operations-shmahailo-lr03 --network lr03_shmahailo_default -v "$($PWD.Path):/app" cassandra-python-shmahailo-lr03 python -u operations_shmahailo.py --iterations 50 | Tee-Object -FilePath results/operations_console.txt
+CONSISTENCY write ONE           p50=1.533 p95=2.156 ms | verified 50/50
+CONSISTENCY write LOCAL_ONE     p50=1.505 p95=2.599 ms | verified 50/50
+CONSISTENCY write QUORUM        p50=2.140 p95=3.024 ms | verified 50/50
+CONSISTENCY write LOCAL_QUORUM  p50=2.313 p95=2.910 ms | verified 50/50
+CONSISTENCY write ALL           p50=2.306 p95=3.270 ms | verified 50/50
+CONSISTENCY write EACH_QUORUM   p50=2.269 p95=3.521 ms | verified 50/50
+CONSISTENCY read  ONE           p50=1.303 p95=1.996 ms | verified 50/50
+CONSISTENCY read  LOCAL_ONE     p50=1.276 p95=2.289 ms | verified 50/50
+CONSISTENCY read  QUORUM        p50=1.934 p95=3.016 ms | verified 50/50
+CONSISTENCY read  LOCAL_QUORUM  p50=2.094 p95=3.194 ms | verified 50/50
+CONSISTENCY read  ALL           p50=2.499 p95=3.316 ms | verified 50/50
+BACKUP AND RESTORE: 720/720 exact records | SHA256 ca2f4fa66aa0ebddc9aed1a41db9a3e422ca8a39362af8db1210794118f49e89
+DC2 REPLICA VERIFIED: datacenter2/rack1 | marker + 720 restored and 720 original rows | matching SHA256
+TTL VERIFIED: initial 10s, row absent after expiry
+SUCCESS: consistency levels, backup/restore, remote DC replication, TTL.
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> docker run --rm -v "$($PWD.Path):/app" cassandra-python-shmahailo-lr03 python -u check_quality.py | Tee-Object -FilePath results/quality_console.txt
+ALERT read_p95_ms read_summary.csv/hourly/daily_aggregation: 55.590745 target <20
+ALERT read_p95_ms fanout_summary.csv/sequential/daily_aggregation: 65.419475 target <20
+ALERT read_p95_ms fanout_summary.csv/parallel/daily_aggregation: 21.964618 target <20
+QUALITY: 87 PASS; 3 ALERT; actual measured values preserved.
+This is an offline threshold check, not a continuously deployed alerting service.
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo> Compress-Archive -Path results\* -DestinationPath LR03_results.zip -Force
+PS C:\Projects\distributed-databases-labs\LR03_Shmahailo>

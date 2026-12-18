@@ -1,0 +1,4 @@
+NAME                        IMAGE              COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+cassandra1-shmahailo-lr03   cassandra:4.1.12   "docker-entrypoint.sΓÇª"   cassandra1   16 minutes ago   Up 16 minutes (healthy)   7000-7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp
+cassandra2-shmahailo-lr03   cassandra:4.1.12   "docker-entrypoint.sΓÇª"   cassandra2   15 minutes ago   Up 15 minutes (healthy)   7000-7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp
+cassandra3-shmahailo-lr03   cassandra:4.1.12   "docker-entrypoint.sΓÇª"   cassandra3   13 minutes ago   Up 13 minutes (healthy)   7000-7001/tcp, 7199/tcp, 9042/tcp, 9160/tcp

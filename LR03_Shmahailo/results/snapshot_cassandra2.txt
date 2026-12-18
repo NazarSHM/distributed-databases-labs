@@ -1,0 +1,2 @@
+Requested creating snapshot(s) for [solar_lr03_shmahailo] with snapshot name [lr03_baseline_20261218_223355] and options {skipFlush=false}
+Snapshot directory: lr03_baseline_20261218_223355

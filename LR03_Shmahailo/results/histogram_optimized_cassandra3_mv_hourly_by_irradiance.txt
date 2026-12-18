@@ -1,0 +1,11 @@
+solar_lr03_shmahailo/mv_hourly_by_irradiance histograms
+Percentile      Read Latency     Write Latency          SSTables    Partition Size        Cell Count
+                    (micros)          (micros)                             (bytes)                  
+50%                     0.00              1.00              0.00              1597               103
+75%                     0.00              2.00              0.00              1597               103
+95%                     0.00              5.00              0.00              1597               103
+98%                     0.00              7.00              0.00              1597               103
+99%                     0.00             10.00              0.00              1597               103
+Min                     0.00              0.00              0.00              1332                87
+Max                     0.00           3311.00              0.00              1597               103
+

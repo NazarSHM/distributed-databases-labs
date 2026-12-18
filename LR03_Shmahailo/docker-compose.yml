@@ -1,0 +1,53 @@
+name: lr03_shmahailo
+
+x-cassandra-env: &cassandra-env
+  CASSANDRA_CLUSTER_NAME: SolarCluster-LR03-Shmahailo
+  CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+  CASSANDRA_SEEDS: cassandra1
+  CASSANDRA_NUM_TOKENS: "16"
+  MAX_HEAP_SIZE: "768M"
+  HEAP_NEWSIZE: "192M"
+
+x-cassandra: &cassandra
+  image: cassandra:4.1.12
+  mem_limit: 2g
+  healthcheck:
+    test: ["CMD-SHELL", "cqlsh 127.0.0.1 9042 -e 'SELECT release_version FROM system.local;'"]
+    interval: 20s
+    timeout: 15s
+    retries: 15
+    start_period: 90s
+
+services:
+  cassandra1:
+    <<: *cassandra
+    container_name: cassandra1-shmahailo-lr03
+    environment:
+      <<: *cassandra-env
+      CASSANDRA_DC: datacenter1
+      CASSANDRA_RACK: rack1
+    volumes:
+      - cassandra1_data:/var/lib/cassandra
+  cassandra2:
+    <<: *cassandra
+    container_name: cassandra2-shmahailo-lr03
+    environment:
+      <<: *cassandra-env
+      CASSANDRA_DC: datacenter1
+      CASSANDRA_RACK: rack2
+    volumes:
+      - cassandra2_data:/var/lib/cassandra
+  cassandra3:
+    <<: *cassandra
+    container_name: cassandra3-shmahailo-lr03
+    environment:
+      <<: *cassandra-env
+      CASSANDRA_DC: datacenter2
+      CASSANDRA_RACK: rack1
+    volumes:
+      - cassandra3_data:/var/lib/cassandra
+
+volumes:
+  cassandra1_data:
+  cassandra2_data:
+  cassandra3_data:

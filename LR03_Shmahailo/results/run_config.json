@@ -1,0 +1,13 @@
+{
+  "devices": 50,
+  "days": 30,
+  "start_day": "2026-11-19",
+  "step_minutes": 2,
+  "seed": 2103,
+  "keyspace": "solar_lr03_shmahailo",
+  "consistency": "LOCAL_QUORUM",
+  "rf": {
+    "datacenter1": 2,
+    "datacenter2": 1
+  }
+}

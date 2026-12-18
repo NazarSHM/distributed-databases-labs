@@ -1,0 +1,6 @@
+query,method,iterations,mean_returned_rows,avg_ms,p50_ms,p95_ms,p99_ms,speedup_p50
+high_irradiance,allow_filtering,50,16.74,4.020704,3.943375,5.620383,6.371292,1.0
+high_irradiance,materialized_view,50,16.74,4.328448,4.296235,5.853722,7.691131,0.9179
+clear_weather,allow_filtering,50,8.54,3.405766,3.463493,4.258989,4.644648,1.0
+clear_weather,materialized_view,50,8.54,3.296556,3.289318,4.28126,4.651773,1.053
+clear_weather,secondary_index,50,8.54,4.57941,4.039244,7.399734,12.296074,0.8575

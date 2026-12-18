@@ -1,0 +1,17 @@
+VERIFIED FILTER: high_irradiance, 50 iterations/method
+VERIFIED FILTER: clear_weather, 50 iterations/method
+high_irradiance  allow_filtering    p50=  3.943 p95=  5.620 ms speedup=1.000x
+high_irradiance  materialized_view  p50=  4.296 p95=  5.854 ms speedup=0.918x
+clear_weather    allow_filtering    p50=  3.463 p95=  4.259 ms speedup=1.000x
+clear_weather    materialized_view  p50=  3.289 p95=  4.281 ms speedup=1.053x
+clear_weather    secondary_index    p50=  4.039 p95=  7.400 ms speedup=0.858x
+VERIFIED FANOUT: latest_100
+VERIFIED FANOUT: range_6h
+VERIFIED FANOUT: daily_aggregation
+latest_100         sequential p50=10.925 p95=13.884 ms speedup=1.000x
+latest_100         parallel   p50=5.484 p95=7.233 ms speedup=1.992x
+range_6h           sequential p50=15.658 p95=18.527 ms speedup=1.000x
+range_6h           parallel   p50=5.722 p95=7.672 ms speedup=2.736x
+daily_aggregation  sequential p50=52.137 p95=65.419 ms speedup=1.000x
+daily_aggregation  parallel   p50=17.895 p95=21.965 ms speedup=2.914x
+SUCCESS: all sampled optimization results match deterministic source data.

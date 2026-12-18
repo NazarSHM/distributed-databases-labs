@@ -1,0 +1,5 @@
+schema,logical_partitions,rows_per_partition,total_rows,basis
+simple,50,21600,1080000,theoretical from deterministic dataset; not SSTable bytes
+hourly,36000,30,1080000,theoretical from deterministic dataset; not SSTable bytes
+daily,1500,720,1080000,theoretical from deterministic dataset; not SSTable bytes
+aggregate,1500,24,36000,theoretical from deterministic dataset; not SSTable bytes

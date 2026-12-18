@@ -1,0 +1,12 @@
+{
+  "datacenter": "datacenter2",
+  "rack": "rack1",
+  "host_id": "2c63d74e-8826-4e51-8c3a-059a5a7c86e9",
+  "read_consistency": "LOCAL_ONE",
+  "marker": "f6806d14789c4fec9e8caf5dbda71c29-read",
+  "marker_verified": true,
+  "restore_rows": 720,
+  "original_rows": 720,
+  "sha256": "ca2f4fa66aa0ebddc9aed1a41db9a3e422ca8a39362af8db1210794118f49e89",
+  "matches_original_and_backup": true
+}
