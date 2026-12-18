@@ -1,0 +1,110 @@
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: C:\Projects\distributed-databases-labs\LR01_Shmahailo\.venv\Scripts\python.exe -m pip install --upgrade pip
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> .\.venv\Scripts\python.exe -m unittest -v
+test_count_and_devices (test_solar_data.SolarDataTests.test_count_and_devices) ... ok
+test_deterministic_generation (test_solar_data.SolarDataTests.test_deterministic_generation) ... ok
+test_files (test_solar_data.SolarDataTests.test_files) ... Generated records: 100
+Devices: 50
+Full JSON: 305.30 bytes/record on average
+Compact JSON: 256 bytes/record (excluding newline)
+Mean trailing padding: 14.70 bytes/record
+Full dataset: C:\Users\nazar\AppData\Local\Temp\tmpv956rsij\solar_full.jsonl
+Wire dataset: C:\Users\nazar\AppData\Local\Temp\tmpv956rsij\solar_256.jsonl
+Sample:
+{"device_id":"SOLAR_KV_001","timestamp":"2026-12-18T12:00:00.000Z","power_output":10.64,"efficiency":20.1,"temperature":39.7,"voltage":374.5,"current":28.4,"status":"generating","location":{"lat":50.1649,"lon":30.6898},"maintenance_hours":2700,"irradiance":504.2,"cloud_factor":0.61,"panel_tilt":"suboptimal"}
+ok
+test_multiple_seeds (test_solar_data.SolarDataTests.test_multiple_seeds) ... ok
+test_ranges (test_solar_data.SolarDataTests.test_ranges) ... ok
+test_round_trip_exact_size (test_solar_data.SolarDataTests.test_round_trip_exact_size) ... ok
+test_unique_device_timestamps (test_solar_data.SolarDataTests.test_unique_device_timestamps) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.358s
+
+OK
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> .\.venv\Scripts\python.exe solar_data.py
+Generated records: 1000
+Devices: 50
+Full JSON: 305.30 bytes/record on average
+Compact JSON: 256 bytes/record (excluding newline)
+Mean trailing padding: 14.71 bytes/record
+Full dataset: C:\Projects\distributed-databases-labs\LR01_Shmahailo\data\solar_full.jsonl
+Wire dataset: C:\Projects\distributed-databases-labs\LR01_Shmahailo\data\solar_256.jsonl
+Sample:
+{"device_id":"SOLAR_KV_001","timestamp":"2026-12-18T12:00:00.000Z","power_output":10.64,"efficiency":20.1,"temperature":39.7,"voltage":374.5,"current":28.4,"status":"generating","location":{"lat":50.1649,"lon":30.6898},"maintenance_hours":2700,"irradiance":504.2,"cloud_factor":0.61,"panel_tilt":"suboptimal"}
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> .\.venv\Scripts\python.exe producer_shmahailo.py
+Traceback (most recent call last):
+  File "C:\Projects\distributed-databases-labs\LR01_Shmahailo\producer_shmahailo.py", line 10, in <module>
+    from confluent_kafka import Producer
+  File "C:\Projects\distributed-databases-labs\LR01_Shmahailo\.venv\Lib\site-packages\confluent_kafka\__init__.py", line 35, in <module>
+    from .deserializing_consumer import DeserializingConsumer
+  File "C:\Projects\distributed-databases-labs\LR01_Shmahailo\.venv\Lib\site-packages\confluent_kafka\deserializing_consumer.py", line 19, in <module>
+    from confluent_kafka.cimpl import Consumer as _ConsumerImpl
+ImportError: DLL load failed while importing cimpl: An Application Control policy has blocked this file.
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> @'
+>> FROM python:3.12-slim
+>>
+>> WORKDIR /app
+>>
+>> COPY requirements.txt /tmp/requirements.txt
+>>
+>> RUN python -m pip install --no-cache-dir -r /tmp/requirements.txt
+>>
+>> ENV PYTHONDONTWRITEBYTECODE=1
+>> '@ | Set-Content -Path Dockerfile.python -Encoding ASCII
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> docker build -t solar-python-shmahailo -f Dockerfile.python .
+[+] Building 9.9s (9/9) FINISHED                                                                                                    docker:desktop-linux
+ => [internal] load build definition from Dockerfile.python                                                                                         0.1s
+ => => transferring dockerfile: 226B                                                                                                                0.0s
+ => [internal] load metadata for docker.io/library/python:3.12-slim                                                                                 1.5s
+ => [internal] load .dockerignore                                                                                                                   0.0s
+ => => transferring context: 2B                                                                                                                     0.0s
+ => [1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016                           3.8s
+ => => resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016                           0.0s
+ => => sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B                                                          0.1s
+ => => sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB                                                      0.3s
+ => => sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB                                                    1.0s
+ => => sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB                                                    1.7s
+ => => extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861                                                           1.3s
+ => => extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6                                                           0.2s
+ => => extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712                                                           0.5s
+ => => extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233                                                           0.0s
+ => [internal] load build context                                                                                                                   0.0s
+ => => transferring context: 67B                                                                                                                    0.0s
+ => [2/4] WORKDIR /app                                                                                                                              0.2s
+ => [3/4] COPY requirements.txt /tmp/requirements.txt                                                                                               0.0s
+ => [4/4] RUN python -m pip install --no-cache-dir -r /tmp/requirements.txt                                                                         2.9s
+ => exporting to image                                                                                                                              1.2s
+ => => exporting layers                                                                                                                             0.8s
+ => => exporting manifest sha256:3e040d00982a69fcd681fc6e27ed2145d613c1073acee88c21a188f399a8b017                                                   0.0s
+ => => exporting config sha256:30d69d3cf26b758b99e8f75a288ca38cb28812abdf379e0130c44a6decc91218                                                     0.0s
+ => => exporting attestation manifest sha256:fc64d45cca5a9ddefaefb7cb0e557e9d18f94414c47fdf014677457c0c4ad186                                       0.0s
+ => => exporting manifest list sha256:544713b6b94dfac9f9a11aaa14e11f31e07a69dd9e29306dc80100bc7e450178                                              0.0s
+ => => naming to docker.io/library/solar-python-shmahailo:latest                                                                                    0.0s
+ => => unpacking to docker.io/library/solar-python-shmahailo:latest                                                                                 0.3s
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> docker run --rm --name producer-shmahailo --network lr01_shmahailo_default -v "$($PWD.Path):/app" solar-python-shmahailo python producer_shmahailo.py --bootstrap kafka:29092
+ACK: solar-main-shmahailo partition=4 offset=0 key=SOLAR_KV_003
+ACK: solar-main-shmahailo partition=4 offset=1 key=SOLAR_KV_008
+ACK: solar-main-shmahailo partition=4 offset=2 key=SOLAR_KV_015
+Producer: producer-shmahailo | Topic: solar-main-shmahailo
+Delivered: 1000/1000
+Payload bytes: 256000
+Elapsed: 0.106 s
+Throughput (smoke test): 9433.32 records/s
+Mean delivery latency: 50.225 ms
+Run ID: 8753d99f9ae347c4babd402d89b68ee6
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> docker run --rm --name consumer-shmahailo --network lr01_shmahailo_default -v "$($PWD.Path):/app" solar-python-shmahailo python consumer_shmahailo.py --bootstrap kafka:29092
+RECEIVED: partition=0 offset=1 key=SOLAR_KV_014
+{"device_id":"SOLAR_KV_014","timestamp":"2026-12-18T12:00:00.000Z","power_output":15.98,"efficiency":21.4,"temperature":48.7,"voltage":402.4,"current":39.7,"status":"generating","location":{"lat":50.9888,"lon":30.0709},"maintenance_hours":2394,"irradiance":752.4,"cloud_factor":0.31,"panel_tilt":"suboptimal"}
+RECEIVED: partition=0 offset=2 key=SOLAR_KV_016
+{"device_id":"SOLAR_KV_016","timestamp":"2026-12-18T12:00:00.000Z","power_output":19.16,"efficiency":20.2,"temperature":54.2,"voltage":412.0,"current":46.5,"status":"generating","location":{"lat":50.8876,"lon":30.4096},"maintenance_hours":1595,"irradiance":904.1,"cloud_factor":0.18,"panel_tilt":"suboptimal"}
+RECEIVED: partition=0 offset=3 key=SOLAR_KV_017
+{"device_id":"SOLAR_KV_017","timestamp":"2026-12-18T12:00:00.000Z","power_output":4.03,"efficiency":19.8,"temperature":25.8,"voltage":366.6,"current":11.0,"status":"standby","location":{"lat":50.5014,"lon":30.318},"maintenance_hours":2084,"irradiance":122.0,"cloud_factor":0.98,"panel_tilt":"suboptimal"}
+Consumer: consumer-shmahailo | Group: solar-python-group-shmahailo-3fb8b506
+Received: 1000/1000
+Unique devices: 50
+Partitions: {0: 220, 1: 160, 2: 120, 3: 220, 4: 160, 5: 120}
+Elapsed including group join: 3.225 s
+SUCCESS: all records received and validated.
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo>

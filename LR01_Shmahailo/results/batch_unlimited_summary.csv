@@ -1,0 +1,4 @@
+batch_size,linger_ms,median_records_per_sec,median_mean_latency_ms
+16384,0,250677.77,12.312
+65536,10,489576.5,1.804
+262144,50,466386.455,5.54

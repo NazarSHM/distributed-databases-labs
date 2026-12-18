@@ -1,0 +1,135 @@
+l"}
+RECEIVED: partition=0 offset=2 key=SOLAR_KV_016
+{"device_id":"SOLAR_KV_016","timestamp":"2026-12-18T12:00:00.000Z","power_output":19.16,"efficiency":20.2,"temperature":54.2,"voltage":412.0,"current":46.5,"status":"generating","location":{"lat":50.8876,"lon":30.4096},"maintenance_hours":1595,"irradiance":904.1,"cloud_factor":0.18,"panel_tilt":"suboptimal"}
+RECEIVED: partition=0 offset=3 key=SOLAR_KV_017
+{"device_id":"SOLAR_KV_017","timestamp":"2026-12-18T12:00:00.000Z","power_output":4.03,"efficiency":19.8,"temperature":25.8,"voltage":366.6,"current":11.0,"status":"standby","location":{"lat":50.5014,"lon":30.318},"maintenance_hours":2084,"irradiance":122.0,"cloud_factor":0.98,"panel_tilt":"suboptimal"}
+Consumer: consumer-shmahailo | Group: solar-python-group-shmahailo-3fb8b506
+Received: 1000/1000
+Unique devices: 50
+Partitions: {0: 220, 1: 160, 2: 120, 3: 220, 4: 160, 5: 120}
+Elapsed including group join: 3.225 s
+SUCCESS: all records received and validated.
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> New-Item -ItemType Directory -Force results
+
+
+    Directory: C:\Projects\distributed-databases-labs\LR01_Shmahailo
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        18.12.2026     20:26                results
+
+
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> $compTopics = "solar-comp-none-shmahailo,solar-comp-snappy-shmahailo,solar-comp-lz4-shmahailo,solar-comp-zstd-shmahailo,solar-comp-gzip-shmahailo"
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo>
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> docker compose exec -T kafka kafka-log-dirs --bootstrap-server kafka:29092 --describe --topic-list $compTopics | Set-Content -Path results/logdirs_before.txt -Encoding UTF8
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> docker run --rm --name benchmark-shmahailo --network lr01_shmahailo_default -v "$($PWD.Path):/app" solar-python-shmahailo python benchmark_shmahailo.py
+python: can't open file '/app/benchmark_shmahailo.py': [Errno 2] No such file or directory
+
+What's next:
+    Debug this container error with Gordon → docker ai "help me fix this container error"
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> docker compose exec -T kafka kafka-log-dirs --bootstrap-server kafka:29092 --describe --topic-list $compTopics | Set-Content -Path results/logdirs_after.txt -Encoding UTF8
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> docker run --rm -v "$($PWD.Path):/app" solar-python-shmahailo python analyze_shmahailo.py
+python: can't open file '/app/analyze_shmahailo.py': [Errno 2] No such file or directory
+
+What's next:
+    Debug this container error with Gordon → docker ai "help me fix this container error"
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> Get-ChildItem *.py
+
+
+    Directory: C:\Projects\distributed-databases-labs\LR01_Shmahailo
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        18.12.2026     19:24           6235 analyze_shmahailo.py
+-a----        18.12.2026     19:24           6725 benchmark_shmahailo.py
+-a----        18.12.2026     19:04           3063 consumer_shmahailo.py
+-a----        18.12.2026     19:04           3399 producer_shmahailo.py
+-a----        18.12.2026     19:04           4760 solar_data.py
+-a----        18.12.2026     19:24           2289 test_benchmark_shmahailo.py
+-a----        18.12.2026     19:04           2357 test_solar_data.py
+
+
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> $compTopics = "solar-comp-none-shmahailo,solar-comp-snappy-shmahailo,solar-comp-lz4-shmahailo,solar-comp-zstd-shmahailo,solar-comp-gzip-shmahailo"
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo>
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> docker compose exec -T kafka kafka-log-dirs --bootstrap-server kafka:29092 --describe --topic-list $compTopics | Set-Content -Path results/logdirs_before.txt -Encoding UTF8
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> docker run --rm --name benchmark-shmahailo --network lr01_shmahailo_default -v "$($PWD.Path):/app" solar-python-shmahailo python benchmark_shmahailo.py
+[01/32] batch_linger      rep=1 batch= 16 KiB linger= 0 ms codec=none   parts= 3 ACK=10000 rate=   1000.1/s mean=   1.138 ms p95=   1.055 ms
+[02/32] batch_linger      rep=1 batch= 16 KiB linger=10 ms codec=none   parts= 3 ACK=10000 rate=   1000.0/s mean=   6.837 ms p95=  11.036 ms
+[03/32] batch_linger      rep=1 batch= 16 KiB linger=50 ms codec=none   parts= 3 ACK=10000 rate=   1000.0/s mean=  26.144 ms p95=  50.995 ms
+[04/32] batch_linger      rep=1 batch= 64 KiB linger= 0 ms codec=none   parts= 3 ACK=10000 rate=   1000.1/s mean=   1.019 ms p95=   1.040 ms
+[05/32] batch_linger      rep=1 batch= 64 KiB linger=10 ms codec=none   parts= 3 ACK=10000 rate=   1000.0/s mean=   6.764 ms p95=  11.043 ms
+[06/32] batch_linger      rep=1 batch= 64 KiB linger=50 ms codec=none   parts= 3 ACK=10000 rate=    999.9/s mean=  26.161 ms p95=  50.998 ms
+[07/32] batch_linger      rep=1 batch=256 KiB linger= 0 ms codec=none   parts= 3 ACK=10000 rate=   1000.1/s mean=   1.019 ms p95=   1.039 ms
+[08/32] batch_linger      rep=1 batch=256 KiB linger=10 ms codec=none   parts= 3 ACK=10000 rate=   1000.0/s mean=   6.817 ms p95=  11.036 ms
+[09/32] batch_linger      rep=1 batch=256 KiB linger=50 ms codec=none   parts= 3 ACK=10000 rate=   1000.0/s mean=  26.066 ms p95=  50.994 ms
+[10/32] compression       rep=1 batch= 64 KiB linger=50 ms codec=none   parts= 3 ACK= 5000 rate=   1000.0/s mean=  26.238 ms p95=  50.999 ms
+[11/32] compression       rep=1 batch= 64 KiB linger=50 ms codec=snappy parts= 3 ACK= 5000 rate=    999.8/s mean=  27.091 ms p95=  51.022 ms
+[12/32] compression       rep=1 batch= 64 KiB linger=50 ms codec=lz4    parts= 3 ACK= 5000 rate=   1000.0/s mean=  26.795 ms p95=  51.016 ms
+[13/32] compression       rep=1 batch= 64 KiB linger=50 ms codec=zstd   parts= 3 ACK= 5000 rate=   1000.0/s mean=  26.652 ms p95=  51.009 ms
+[14/32] compression       rep=1 batch= 64 KiB linger=50 ms codec=gzip   parts= 3 ACK= 5000 rate=    999.9/s mean=  26.650 ms p95=  51.019 ms
+[15/32] batch_unlimited   rep=1 batch= 16 KiB linger= 0 ms codec=none   parts= 3 ACK=10000 rate= 227030.9/s mean=  12.570 ms p95=  22.561 ms
+[16/32] batch_unlimited   rep=1 batch= 64 KiB linger=10 ms codec=none   parts= 3 ACK=10000 rate= 492054.5/s mean=   2.948 ms p95=   4.782 ms
+[17/32] batch_unlimited   rep=1 batch=256 KiB linger=50 ms codec=none   parts= 3 ACK=10000 rate= 466386.5/s mean=   5.494 ms p95=   8.284 ms
+[18/32] batch_unlimited   rep=2 batch= 16 KiB linger= 0 ms codec=none   parts= 3 ACK=10000 rate= 305488.4/s mean=   8.906 ms p95=  15.164 ms
+[19/32] batch_unlimited   rep=2 batch= 64 KiB linger=10 ms codec=none   parts= 3 ACK=10000 rate= 489576.5/s mean=   1.539 ms p95=   2.208 ms
+[20/32] batch_unlimited   rep=2 batch=256 KiB linger=50 ms codec=none   parts= 3 ACK=10000 rate= 474952.4/s mean=   5.540 ms p95=   8.636 ms
+[21/32] batch_unlimited   rep=3 batch= 16 KiB linger= 0 ms codec=none   parts= 3 ACK=10000 rate= 250677.8/s mean=  12.312 ms p95=  22.332 ms
+[22/32] batch_unlimited   rep=3 batch= 64 KiB linger=10 ms codec=none   parts= 3 ACK=10000 rate= 461017.7/s mean=   1.804 ms p95=   2.559 ms
+[23/32] batch_unlimited   rep=3 batch=256 KiB linger=50 ms codec=none   parts= 3 ACK=10000 rate= 453214.9/s mean=   6.177 ms p95=   9.036 ms
+[24/32] partition_scaling rep=1 batch= 64 KiB linger=10 ms codec=none   parts= 3 ACK=10000 rate= 166307.2/s mean=  40.838 ms p95=  45.679 ms
+[25/32] partition_scaling rep=1 batch= 64 KiB linger=10 ms codec=none   parts= 6 ACK=10000 rate= 124916.7/s mean=  51.842 ms p95=  67.036 ms
+[26/32] partition_scaling rep=1 batch= 64 KiB linger=10 ms codec=none   parts=12 ACK=10000 rate=  66297.3/s mean=  86.181 ms p95= 138.069 ms
+[27/32] partition_scaling rep=2 batch= 64 KiB linger=10 ms codec=none   parts= 3 ACK=10000 rate= 486946.0/s mean=   1.702 ms p95=   2.423 ms
+[28/32] partition_scaling rep=2 batch= 64 KiB linger=10 ms codec=none   parts= 6 ACK=10000 rate= 443951.1/s mean=   3.218 ms p95=   5.321 ms
+[29/32] partition_scaling rep=2 batch= 64 KiB linger=10 ms codec=none   parts=12 ACK=10000 rate= 190734.9/s mean=  19.318 ms p95=  37.453 ms
+[30/32] partition_scaling rep=3 batch= 64 KiB linger=10 ms codec=none   parts= 3 ACK=10000 rate= 482293.0/s mean=   1.975 ms p95=   2.853 ms
+[31/32] partition_scaling rep=3 batch= 64 KiB linger=10 ms codec=none   parts= 6 ACK=10000 rate= 475503.1/s mean=   2.492 ms p95=   4.201 ms
+[32/32] partition_scaling rep=3 batch= 64 KiB linger=10 ms codec=none   parts=12 ACK=10000 rate= 442956.5/s mean=   4.034 ms p95=   7.985 ms
+All 32 experiments completed. Results: /app/results/benchmark_results.csv
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> docker run --rm -v "$($PWD.Path):/app" solar-python-shmahailo python analyze_shmahailo.py
+Traceback (most recent call last):
+  File "/app/analyze_shmahailo.py", line 149, in <module>
+    main()
+  File "/app/analyze_shmahailo.py", line 106, in main
+    compression = summarize_compression(before, after, rows)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/analyze_shmahailo.py", line 46, in summarize_compression
+    raise ValueError(f"Log size delta must be positive for {codec}")
+ValueError: Log size delta must be positive for none
+
+What's next:
+    Debug this container error with Gordon → docker ai "help me fix this container error"
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> docker compose exec -T kafka kafka-log-dirs --bootstrap-server kafka:29092 --describe --topic-list $compTopics | Set-Content -Path results/logdirs_after.txt -Encoding UTF8
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> docker run --rm -v "$($PWD.Path):/app" solar-python-shmahailo python analyze_shmahailo.py
+BATCH/LINGER (target 1000 records/s)
+ 16 KiB /  0 ms |   1000.06 records/s | mean   1.138 ms | p95   1.055 ms
+ 16 KiB / 10 ms |    999.98 records/s | mean   6.837 ms | p95  11.036 ms
+ 16 KiB / 50 ms |   1000.00 records/s | mean  26.144 ms | p95  50.995 ms
+ 64 KiB /  0 ms |   1000.06 records/s | mean   1.019 ms | p95   1.040 ms
+ 64 KiB / 10 ms |   1000.02 records/s | mean   6.764 ms | p95  11.043 ms
+ 64 KiB / 50 ms |    999.93 records/s | mean  26.161 ms | p95  50.998 ms
+256 KiB /  0 ms |   1000.06 records/s | mean   1.019 ms | p95   1.039 ms
+256 KiB / 10 ms |   1000.02 records/s | mean   6.817 ms | p95  11.036 ms
+256 KiB / 50 ms |    999.97 records/s | mean  26.066 ms | p95  50.994 ms
+
+COMPRESSION (relative Kafka log size, same 5000 records)
+none   |   1402324 bytes | savings    0.00% | mean  26.238 ms
+snappy |    499606 bytes | savings   64.37% | mean  27.091 ms
+lz4    |    511290 bytes | savings   63.54% | mean  26.795 ms
+zstd   |    307085 bytes | savings   78.10% | mean  26.652 ms
+gzip   |    339726 bytes | savings   75.77% | mean  26.650 ms
+
+PARTITION SCALING (median of 3 runs, unrestricted producer)
+ 3 partitions |  482293.04 records/s |  1.000x
+ 6 partitions |  443951.09 records/s |  0.921x
+12 partitions |  190734.89 records/s |  0.395x
+
+UNRESTRICTED BATCH THROUGHPUT (median of 3 runs)
+ 16 KiB /  0 ms |  250677.77 records/s | mean  12.312 ms
+ 64 KiB / 10 ms |  489576.50 records/s | mean   1.804 ms
+256 KiB / 50 ms |  466386.46 records/s | mean   5.540 ms
+
+Saved all CSV summaries in results/.
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo>

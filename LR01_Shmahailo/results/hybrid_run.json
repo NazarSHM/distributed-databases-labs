@@ -1,0 +1,14 @@
+{
+  "run_id": "25cc249561e246ae991d4f9d6b2ffb29",
+  "total_sent": 10000,
+  "total_received": 10000,
+  "target_records_per_sec": 1000,
+  "total_elapsed_seconds": 9.992557,
+  "producer_elapsed_seconds": 9.992549,
+  "aggregate_throughput_records_per_sec": 1000.745,
+  "priority_frames": 1000,
+  "total_frames": 1000,
+  "process_cpu_seconds": 1.636066,
+  "process_cpu_percent": 16.373,
+  "process_peak_rss_kib": 39360
+}

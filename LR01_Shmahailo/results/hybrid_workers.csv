@@ -1,0 +1,5 @@
+consumer,consumer_group,initial_partitions,received
+consumer-shmahailo-realtime-1,solar-realtime-group-shmahailo-25cc2495,0;1,2053
+consumer-shmahailo-realtime-2,solar-realtime-group-shmahailo-25cc2495,2,947
+consumer-shmahailo-batch-1,solar-batch-group-shmahailo-25cc2495,0;1;2,4209
+consumer-shmahailo-batch-2,solar-batch-group-shmahailo-25cc2495,3;4;5,2791

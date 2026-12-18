@@ -1,0 +1,4 @@
+partitions,median_records_per_sec,median_mean_latency_ms,scaling_factor,relative_efficiency_pct,min_rate,max_rate
+3,482293.045,1.975,1.0,100.0,166307.194,486946.048
+6,443951.087,3.218,0.921,46.025,124916.699,475503.148
+12,190734.889,19.318,0.395,9.887,66297.297,442956.504

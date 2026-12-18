@@ -1,0 +1,30 @@
+Фрагмент фактичного термінального виводу, 18.12.2026.
+
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> docker run --rm -v "$($PWD.Path):/app" solar-python-shmahailo python -m unittest -v test_hybrid_shmahailo
+test_exact_ratio (test_hybrid_shmahailo.HybridTests.test_exact_ratio) ... ok
+test_invalid_frame (test_hybrid_shmahailo.HybridTests.test_invalid_frame) ... ok
+test_percentile (test_hybrid_shmahailo.HybridTests.test_percentile) ... ok
+test_priority_frame (test_hybrid_shmahailo.HybridTests.test_priority_frame) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.088s
+
+OK
+PS C:\Projects\distributed-databases-labs\LR01_Shmahailo> docker run --rm --name hybrid-shmahailo --network lr01_shmahailo_default -v "$($PWD.Path):/app" solar-python-shmahailo python hybrid_shmahailo.py
+ASSIGNED consumer-shmahailo-realtime-1: [0, 1]
+ASSIGNED consumer-shmahailo-batch-1: [0, 1, 2]
+ASSIGNED consumer-shmahailo-batch-2: [3, 4, 5]
+ASSIGNED consumer-shmahailo-realtime-2: [2]
+START hybrid experiment: {'realtime': 3000, 'batch': 7000}, target=1000/s, run=25cc249561e246ae991d4f9d6b2ffb29
+
+HYBRID RESULTS
+realtime: 3000/3000 records (30.0%), ACK mean 10.058 ms, E2E p95 2.381 ms, max inflight 27
+batch   : 7000/7000 records (70.0%), ACK mean 36.286 ms, E2E p95 52.179 ms, max inflight 69
+consumer-shmahailo-realtime-1: partitions 0;1, received 2053
+consumer-shmahailo-realtime-2: partitions 2, received 947
+consumer-shmahailo-batch-1: partitions 0;1;2, received 4209
+consumer-shmahailo-batch-2: partitions 3;4;5, received 2791
+Priority order verified: 1000/1000 frames
+Total received: 10000/10000
+Aggregate throughput: 1000.75 records/s
+SUCCESS: 70% batch / 30% real-time, all records validated.
