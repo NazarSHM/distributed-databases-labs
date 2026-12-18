@@ -1,0 +1,72 @@
+
+ station_id     | measured_at                     | power_kw | voltage_v | current_a | panel_temp_c
+----------------+---------------------------------+----------+-----------+-----------+--------------
+ DEMO_SHMAHAILO | 2026-12-17 10:20:00.000000+0000 |       14 |       390 |      35.9 |           44
+ DEMO_SHMAHAILO | 2026-12-17 10:10:00.000000+0000 |     13.2 |       388 |     34.02 |           43
+ DEMO_SHMAHAILO | 2026-12-17 10:00:00.000000+0000 |     12.5 |       385 |     32.47 |           42
+
+(3 rows)
+
+ count
+-------
+     3
+
+(1 rows)
+
+CREATE TABLE solar_shmahailo.readings_by_station (
+    station_id text,
+    measured_at timestamp,
+    current_a double,
+    panel_temp_c double,
+    power_kw double,
+    reading_day date,
+    region text,
+    voltage_v double,
+    PRIMARY KEY (station_id, measured_at)
+) WITH CLUSTERING ORDER BY (measured_at DESC)
+    AND additional_write_policy = '99p'
+    AND bloom_filter_fp_chance = 0.01
+    AND caching = {'keys': 'ALL', 'rows_per_partition': 'NONE'}
+    AND cdc = false
+    AND comment = ''
+    AND compaction = {'class': 'org.apache.cassandra.db.compaction.SizeTieredCompactionStrategy', 'max_threshold': '32', 'min_threshold': '4'}
+    AND compression = {'chunk_length_in_kb': '16', 'class': 'org.apache.cassandra.io.compress.LZ4Compressor'}
+    AND memtable = 'default'
+    AND crc_check_chance = 1.0
+    AND default_time_to_live = 0
+    AND extensions = {}
+    AND gc_grace_seconds = 864000
+    AND max_index_interval = 2048
+    AND memtable_flush_period_in_ms = 0
+    AND min_index_interval = 128
+    AND read_repair = 'BLOCKING'
+    AND speculative_retry = '99p';
+
+CREATE TABLE solar_shmahailo.readings_by_region_date (
+    region text,
+    reading_day date,
+    station_id text,
+    measured_at timestamp,
+    current_a double,
+    panel_temp_c double,
+    power_kw double,
+    voltage_v double,
+    PRIMARY KEY ((region, reading_day), station_id, measured_at)
+) WITH CLUSTERING ORDER BY (station_id ASC, measured_at DESC)
+    AND additional_write_policy = '99p'
+    AND bloom_filter_fp_chance = 0.01
+    AND caching = {'keys': 'ALL', 'rows_per_partition': 'NONE'}
+    AND cdc = false
+    AND comment = ''
+    AND compaction = {'class': 'org.apache.cassandra.db.compaction.SizeTieredCompactionStrategy', 'max_threshold': '32', 'min_threshold': '4'}
+    AND compression = {'chunk_length_in_kb': '16', 'class': 'org.apache.cassandra.io.compress.LZ4Compressor'}
+    AND memtable = 'default'
+    AND crc_check_chance = 1.0
+    AND default_time_to_live = 0
+    AND extensions = {}
+    AND gc_grace_seconds = 864000
+    AND max_index_interval = 2048
+    AND memtable_flush_period_in_ms = 0
+    AND min_index_interval = 128
+    AND read_repair = 'BLOCKING'
+    AND speculative_retry = '99p';

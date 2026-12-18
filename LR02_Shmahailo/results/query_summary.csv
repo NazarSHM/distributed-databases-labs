@@ -1,0 +1,5 @@
+workload,schema,trials,queries_per_trial,returned_rows,median_ms,p95_ms,min_ms,max_ms
+one_station_day,station_id,20,1,144,2.0566065,4.595894100000001,1.264021,5.066564
+one_station_day,region_date,20,1,144,2.079367,5.009461999999999,1.318143,5.044422
+whole_region_day,station_id,20,10,1440,21.169344000000002,24.234046900000003,16.488488,28.094712
+whole_region_day,region_date,20,1,1440,7.640458,11.536776650000013,6.041445,28.078702

@@ -1,0 +1,69 @@
+CONNECTED: SolarCluster-Shmahailo | Cassandra 4.1.12 | datacenter1
+KEYSPACE: solar_shmahailo | rf=1 | datacenter1
+DATA: 50 stations, 5 regions, 7200 samples, 2026-12-18 UTC, 10-minute interval
+INSERT readings_by_station          7200/ 7200 rows |    2.878 s |   2501.52 rows/s
+INSERT weather_by_station           7200/ 7200 rows |    2.263 s |   3181.52 rows/s
+INSERT daily_generation               50/   50 rows |    0.015 s |   3284.31 rows/s
+INSERT regional_summary                5/    5 rows |    0.004 s |   1167.04 rows/s
+INSERT readings_by_region_date      7200/ 7200 rows |    1.779 s |   4047.58 rows/s
+
+VALIDATION
+VERIFIED readings_by_station         7200/ 7200
+VERIFIED weather_by_station          7200/ 7200
+VERIFIED daily_generation              50/   50
+VERIFIED regional_summary               5/    5
+VERIFIED readings_by_region_date     7200/ 7200
+TOTAL: 21655 verified rows (including denormalized copies)
+
+QUERY BENCHMARK (same result sets; full client-side retrieval)
+one_station_day    station_id  | queries= 1 | rows= 144 | median=   2.057 ms | p95=   4.596 ms
+one_station_day    region_date | queries= 1 | rows= 144 | median=   2.079 ms | p95=   5.009 ms
+whole_region_day   station_id  | queries=10 | rows=1440 | median=  21.169 ms | p95=  24.234 ms
+whole_region_day   region_date | queries= 1 | rows=1440 | median=   7.640 ms | p95=  11.537 ms
+
+PARTITIONS (actual row counts)
+station_id  partitions=50 | min=144 | median=144 | max=144
+region_date partitions= 5 | min=1440 | median=1440 | max=1440
+
+DYNAMIC SUBVARIANT C | SOLAR_KV_001 | 2026-12-18 UTC
+00:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+01:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+02:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+03:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+04:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+05:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+06:00 | mean= 1.573 kW | max= 3.121 kW | samples=6
+07:00 | mean= 5.667 kW | max= 7.676 kW | samples=6
+08:00 | mean= 9.024 kW | max=11.262 kW | samples=6
+09:00 | mean=11.036 kW | max=12.473 kW | samples=6
+10:00 | mean=11.205 kW | max=13.001 kW | samples=6
+11:00 | mean=12.794 kW | max=14.368 kW | samples=6
+12:00 | mean=11.043 kW | max=13.076 kW | samples=6
+13:00 | mean= 8.655 kW | max=10.991 kW | samples=6
+14:00 | mean= 6.275 kW | max= 8.352 kW | samples=6
+15:00 | mean= 2.059 kW | max= 3.222 kW | samples=6
+16:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+17:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+18:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+19:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+20:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+21:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+22:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+23:00 | mean= 0.000 kW | max= 0.000 kW | samples=6
+Peak hourly mean: 12.794 kW at 11:00 UTC
+Minimum hourly mean: 0.000 kW at 00:00, 01:00, 02:00, 03:00, 04:00, 05:00, 16:00, 17:00, 18:00, 19:00, 20:00, 21:00, 22:00, 23:00 UTC
+Last 3 readings: SOLAR_KV_001
+2026-12-18T23:50:00Z | power=0.000 kW | voltage=366.03 V | current=0.000 A | panel temp=1.68 C
+2026-12-18T23:40:00Z | power=0.000 kW | voltage=373.95 V | current=0.000 A | panel temp=2.69 C
+2026-12-18T23:30:00Z | power=0.000 kW | voltage=372.42 V | current=0.000 A | panel temp=2.26 C
+
+REGIONAL ENERGY (kWh)
+Boryspil   | stations=10 | energy= 1037.162 kWh | mean power= 4.322 kW
+Brovary    | stations=10 | energy=  964.945 kWh | mean power= 4.021 kW
+Bucha      | stations=10 | energy= 1016.072 kWh | mean power= 4.234 kW
+Fastiv     | stations=10 | energy=  998.793 kWh | mean power= 4.162 kW
+Obukhiv    | stations=10 | energy= 1009.330 kWh | mean power= 4.206 kW
+Total generated energy: 5026.303 kWh
+
+SUCCESS: all five tables validated, query result sets equivalent.
+Saved CSV and JSON files to results/.

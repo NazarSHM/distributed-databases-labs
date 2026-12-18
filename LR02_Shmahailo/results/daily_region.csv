@@ -1,0 +1,6 @@
+region,station_count,samples,energy_kwh,mean_power_kw,peak_power_kw
+Boryspil,10,1440,1037.1625,4.32151,22.289
+Brovary,10,1440,964.944833,4.020603,22.017
+Bucha,10,1440,1016.072167,4.233634,20.765
+Fastiv,10,1440,998.793,4.161638,23.948
+Obukhiv,10,1440,1009.33,4.205542,23.549

@@ -1,0 +1,51 @@
+{
+  "dataset_day_utc": "2026-12-18",
+  "generated_at_utc": "2026-12-18T19:24:38.712379+00:00",
+  "seed": 21,
+  "step_minutes": 10,
+  "stations": 50,
+  "samples_per_station": 144,
+  "regions": [
+    "Boryspil",
+    "Brovary",
+    "Bucha",
+    "Fastiv",
+    "Obukhiv"
+  ],
+  "replication_factor": 1,
+  "keyspace": "solar_shmahailo",
+  "counts": {
+    "readings_by_station": 7200,
+    "weather_by_station": 7200,
+    "daily_generation": 50,
+    "regional_summary": 5,
+    "readings_by_region_date": 7200
+  },
+  "verified_rows": 21655,
+  "all_rows_validated": true,
+  "query_repeats": 20,
+  "comparison_station": "SOLAR_KV_001",
+  "comparison_region": "Boryspil",
+  "total_energy_kwh": 5026.302500000001,
+  "dynamic_peak_hourly_mean_kw": 12.794,
+  "dynamic_peak_hours_utc": [
+    11
+  ],
+  "dynamic_min_hourly_mean_kw": 0.0,
+  "dynamic_min_hours_utc": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ]
+}
