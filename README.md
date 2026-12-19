@@ -12,10 +12,4 @@
 | 4 | [Kafka Streams, сесійні вікна та транзакції](LR04_Shmahailo/) | [Вимірювання](LR04_Shmahailo/results/) | [PDF](LR04_Shmahailo/report/LR04_Report_Shmahailo.pdf) · [Word](LR04_Shmahailo/report/LR04_Report_Shmahailo.docx) |
 | 5 | [Моніторинг станцій у Prometheus і Grafana](LR05_Shmahailo/) | [Вимірювання](LR05_Shmahailo/results/) | [PDF](LR05_Shmahailo/report/LR05_Report_Shmahailo.pdf) · [Word](LR05_Shmahailo/report/LR05_Report_Shmahailo.docx) |
 
-## Відтворення експериментів
 
-1. Відкрийте каталог потрібної роботи та перегляньте її README. Для [ЛР № 3](LR03_Shmahailo/RUNBOOK.md) і [ЛР № 4](LR04_Shmahailo/RUNBOOK.md) передбачено послідовний запуск у кілька етапів.
-2. Збережіть копію каталогу `results/` поза робочою папкою. Для нового експерименту використовуйте порожній каталог результатів і окремі тестові дані.
-3. Перевірте конфігурацію командою `docker compose config --quiet`. Після роботи зупиніть сервіси командою `docker compose stop`. Контейнери, запущені через `docker run`, зупиняються окремо.
-
-Вимірювання отримано на локальному стенді. Швидкодія залежить від доступної пам’яті, процесора та навантаження. У ЛР № 3 обидва логічні датацентри розміщені на одному комп’ютері.
