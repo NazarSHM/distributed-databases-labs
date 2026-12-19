@@ -9,6 +9,9 @@
 - [Три фактичні скриншоти](screenshots/)
 - [Файли експериментів](results/) — CSV, JSON, журнали та верифікація.
 
+[Перевірка сесій](results/stream_verification.json) · [Гарантії доставки](results/delivery_benchmark.csv) · [Перевірка Faust](results/faust_state_verification.json)
+
+
 | Показник | Фактичний результат |
 |---|---:|
 | Панелі / валідні показання | 500 / 6 000 |
