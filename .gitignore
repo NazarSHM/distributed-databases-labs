@@ -1,9 +1,16 @@
+# Тимчасові файли офісних програм
 ~$*
 .~lock.*#
+
+# Системні файли macOS і Windows
 .DS_Store
 Thumbs.db
+
+# Кеш Python і тестів
 .pytest_cache/
 __pycache__/
 *.py[cod]
+
+# Локальне середовище
 .venv/
 .env
