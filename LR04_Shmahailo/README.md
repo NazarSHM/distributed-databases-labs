@@ -23,11 +23,11 @@
 
 ## Відтворення
 
-1. [Базове середовище, топіки й Cassandra](README_setup.md).
-2. [Kafka Streams, генерація та перевірка](README_streams.md).
-3. [2PC, Cassandra sink, replay та delivery benchmark](README_transactions.md).
-4. [Faust Table та dashboard](README_dashboard.md).
+1. [Базове середовище, топіки й Cassandra](RUNBOOK.md#setup).
+2. [Kafka Streams, генерація та перевірка](RUNBOOK.md#streams).
+3. [2PC, Cassandra sink, replay та delivery benchmark](RUNBOOK.md#transactions).
+4. [Faust Table та dashboard](RUNBOOK.md#dashboard).
 
-Для нового незалежного запуску використовувати чисте робоче середовище (окремі теми/дані/volumes і порожній results); архівні results збережені в репозиторії як підтвердження фактичного експерименту, не перезаписувати їх. Скрипт producer захищає від випадкового повторного надсилання, якщо існує stream_expected.json. Пункти інструкцій, які описують необов’язковий restart Streams, не є доказом виконання такого тесту. Dockerfile.faust фіксує 0.15.4/0.15.0 і перевіряє Kafka-драйвер при збиранні.
+Для нового запуску підготуйте окремі топіки, томи й порожній каталог `results/`. Наявність `stream_expected.json` захищає від повторного надсилання даних. Перезапуск Streams із відкритим вікном не перевіряли.
 
-Дані синтетичні, історичний replay за event time, а dashboard — статичний знімок. Kafka exactly_once_v2 стосується Kafka→Kafka; для зовнішньої Cassandra реалізовані ручний commit після durable write, журнал 2PC і idempotent upsert. 2PC охоплює двох логічних учасників в одному вузлі Cassandra; не XA. Одноброкерний/одновузловий стенд не перевіряє відмову фізичних вузлів або втрату диска. Порівняльний benchmark — незалежний consume–transform–produce тест.
+Обробка Kafka → Kafka використовує `exactly_once_v2`. Для запису в Cassandra застосовано журнал 2PC, ідемпотентні ключі та підтвердження позиції після запису. Два логічні учасники працюють на одному вузлі Cassandra. Експерименти охоплюють збої процесів. Втрату диска й відмову вузлів не перевіряли.

@@ -20,7 +20,7 @@ PASS за чотирма правилами варіанта. За 49 знімк
 
 ## Етап 1 — запуск у Windows PowerShell
 
-Розпакувати папку LR05_Shmahailo в C:\Projects\distributed-databases-labs. Не видаляти попередні контейнери та томи.
+Команди розраховано на розташування репозиторію в `C:\Projects\distributed-databases-labs`. За потреби змініть шлях до папки.
 
 ```powershell
 cd C:\Projects\distributed-databases-labs
@@ -51,7 +51,7 @@ python check_stack_shmahailo.py
 python -u run_experiment_shmahailo.py 2>&1 | Tee-Object results/experiment_console.txt
 ```
 
-Приблизно 7 хвилин 40 с плюс запити. baseline 150 с, fault 220 с, recovery 90 с. Сценарій fault: 001–007 offline, 008 zero production, 009 різке падіння, 010 перегрів/низький ККД, 011 maintenance, 012 висока напруга 237 кВ. Під час fault через 70–100 с зробити скриншот Prometheus Alerts, карти станцій, через 190–220 с — Grafana Alert rules (власний алерт 225 кВ з for 2m може потребувати до 3 хв через інтервал 1m). Після recovery зробити скриншот відновлення. Якщо власний Grafana-алерт не перейшов у firing, перевірити його фактичний стан, не підміняти результат.
+Приблизно 7 хвилин 40 с плюс запити. baseline 150 с, fault 220 с, recovery 90 с. Сценарій fault: 001–007 offline, 008 zero production, 009 різке падіння, 010 перегрів/низький ККД, 011 maintenance, 012 висока напруга 237 кВ. Правило Grafana для напруги понад 225 кВ перевіряється щохвилини з очікуванням 2 хв. Для нього збережено конфігурацію. Фактичні спрацювання Prometheus наведено у звіті.
 
 Після тесту скрипт автоматично повертає normal. Якщо PowerShell примусово завершений, повернути вручну:
 ```powershell
@@ -83,7 +83,7 @@ python -u run_experiment_shmahailo.py 2>&1 | Tee-Object results/experiment_conso
 
 Додатково: доступність exporter, broker, CQL, Kafka lag, температура, напруга і частота. Grafana provisioned alert: максимум напруги >225 кВ, оцінка 1m, очікування 2m. Зовнішні сповіщення email/Slack необов'язкові й не налаштовані.
 
-## Етап 3 — збереження фактичних доказів
+## Етап 3 — збереження журналів і результатів
 
 ```powershell
 docker compose ps | Tee-Object results/compose_ps.txt
@@ -94,4 +94,3 @@ docker compose exec -T cassandra cqlsh -e "SELECT station,sample_ms,power_mw,exp
 docker compose exec -T cassandra cqlsh -e "SELECT * FROM solar_lr05_shmahailo.events_by_station WHERE station='SOLAR_KV_001' LIMIT 10;" | Tee-Object results/cassandra_events.txt
 Compress-Archive -Path results\* -DestinationPath LR05_results.zip -Force
 ```
-

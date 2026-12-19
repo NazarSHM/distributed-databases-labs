@@ -90,7 +90,7 @@ Docker Python 3.11 обрано для сумісності драйвера cas
   Середня потужність у районі — середня на один сенсорний запис,
   не сумарна миттєва потужність району.
 - Повторення з тією самою датою/seed оновлює ті самі primary keys
-  (Cassandra upsert). Для чесного зіставлення вимірів у звіті
+  (Cassandra upsert). Для коректного зіставлення вимірів у звіті
   не змішуйте перший запис із повторним оновленням. Ручні
   демонстраційні записи з окремим ключем не змінюють порівняння.
 
@@ -108,13 +108,11 @@ Docker Python 3.11 обрано для сумісності драйвера cas
 - cqlsh_demo.txt, python_run.txt — фактичний консольний вивід.
 - powershell_full.txt — повний журнал запуску 18.12.2026 (12 тестів, усі успішні).
 
-## Docker Compose
+## Середовище
 
-Конфігурація з Cassandra 4.1.12, один вузол, loopback-порт, окремий
-volume. Файл docker-compose.yml уже створено на попередньому етапі,
-тому в цьому пакеті його копія має той самий вміст.
+Cassandra 4.1.12 працює на одному вузлі. Порт 9042 доступний через localhost. Дані зберігаються в окремому томі Docker.
 
-## Фактичні результати 18.12.2026
+## Результати 18.12.2026
 
 - Підтверджено всі 21 655 рядків п'яти таблиць.
 - Вибірка станції: 144 рядки, медіана 2,057 мс (station_id) та 2,079 мс (region/date).
@@ -131,5 +129,4 @@ volume. Файл docker-compose.yml уже створено на поперед�
 - [LR02_Report_Shmahailo.pdf](report/LR02_Report_Shmahailo.pdf)
 - [LR02_Report_Shmahailo.docx](report/LR02_Report_Shmahailo.docx)
 
-Звіт містить текстові фрагменти фактичного сеансу PowerShell;
-скриншоти не додано. Повний журнал: [powershell_full.txt](results/powershell_full.txt).
+[Журнал PowerShell](results/powershell_full.txt) · [Команди cqlsh](results/cqlsh_demo.txt) · [Вивід Python](results/python_run.txt)
