@@ -2,6 +2,8 @@
 
 **Шмагайло Назар Романович, ТР-62мп. Варіант 1В (третій підваріант).**
 
+[Звіт PDF](report/LR02_Report_Shmahailo.pdf) · [Звіт Word](report/LR02_Report_Shmahailo.docx) · [Схема CQL](schema.cql) · [Порівняння запитів](results/query_summary.csv)
+
 Моніторинг 50 умовних СЕС Київської області. 5 груп станцій по 10
 (Boryspil, Brovary, Bucha, Fastiv, Obukhiv). Синтетична доба 2026-12-18
 (UTC), крок 10 хвилин, 144 показання на станцію, всього 7200.
@@ -124,9 +126,6 @@ Cassandra 4.1.12 працює на одному вузлі. Порт 9042 дос
 Вимірювання містяться в results/. Текстові журнали перекодовано з UTF-16
 у UTF-8 для читабельного перегляду на GitHub, зміст виводу збережено.
 
-## Звіт
-
-- [LR02_Report_Shmahailo.pdf](report/LR02_Report_Shmahailo.pdf)
-- [LR02_Report_Shmahailo.docx](report/LR02_Report_Shmahailo.docx)
+## Журнали виконання
 
 [Журнал PowerShell](results/powershell_full.txt) · [Команди cqlsh](results/cqlsh_demo.txt) · [Вивід Python](results/python_run.txt)
