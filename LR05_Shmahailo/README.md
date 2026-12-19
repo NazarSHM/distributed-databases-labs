@@ -4,6 +4,8 @@
 
 [Звіт PDF](report/LR05_Report_Shmahailo.pdf) · [Звіт Word](report/LR05_Report_Shmahailo.docx) · [Результати](results/experiment_summary.json) · [Скриншоти](screenshots/)
 
+[Правила Prometheus](prometheus/alerts.yml) · [Журнал сповіщень](results/alert_timeline.csv) · [Порівняння станцій](results/station_comparison.csv)
+
 ## Результат запуску 19.12.2026
 
 PASS за чотирма правилами варіанта. За 49 знімками API наприкінці етапів зафіксовано 600,75 → 484,23 → 609,97 МВт. Усі 50 станцій відновили роботу. До кінця спостереження шість станцій ще мали позитивне відхилення понад 30% від середнього за доступну частину години. Для окремого правила Grafana є конфігурація, стан Firing документовано лише в Prometheus.
