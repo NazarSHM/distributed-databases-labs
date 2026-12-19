@@ -1,0 +1,4 @@
+confluent-kafka==2.12.2
+cassandra-driver==3.29.2
+prometheus-client==0.22.1
+tzdata==2025.2

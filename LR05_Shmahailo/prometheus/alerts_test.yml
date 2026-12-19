@@ -1,0 +1,86 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 10s
+tests:
+  - interval: 10s
+    input_series:
+      - series: 'process_start_time_seconds{job="energy-consumer"}'
+        values: '0+0x30'
+      - series: 'solar_station_status{station="SOLAR_KV_001"}'
+        values: '0+0x30'
+      - series: 'solar_station_last_seen_timestamp_seconds{station="SOLAR_KV_001"}'
+        values: '10+0x30'
+      - series: 'solar_station_status{station="SOLAR_KV_002"}'
+        values: '0+0x30'
+      - series: 'solar_station_status{station="SOLAR_KV_003"}'
+        values: '0+0x30'
+      - series: 'solar_station_status{station="SOLAR_KV_004"}'
+        values: '0+0x30'
+      - series: 'solar_station_status{station="SOLAR_KV_005"}'
+        values: '0+0x30'
+      - series: 'solar_station_status{station="SOLAR_KV_006"}'
+        values: '0+0x30'
+      - series: 'solar_station_status{station="SOLAR_KV_008"}'
+        values: '1+0x30'
+      - series: 'energy_power_mw{station="SOLAR_KV_008"}'
+        values: '0+0x30'
+      - series: 'solar_irradiance_w_m2{station="SOLAR_KV_008"}'
+        values: '900+0x30'
+      - series: 'solar_station_status{station="SOLAR_KV_009"}'
+        values: '1+0x30'
+      - series: 'energy_power_mw{station="SOLAR_KV_009"}'
+        values: '10+0x14 2+0x15'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: SolarStationOffline
+        exp_alerts: []
+      - eval_time: 80s
+        alertname: SolarStationOffline
+        exp_alerts:
+          - exp_labels:
+              station: SOLAR_KV_001
+              severity: critical
+            exp_annotations:
+              summary: "Station SOLAR_KV_001 has no telemetry for more than 60 seconds"
+      - eval_time: 30s
+        alertname: SolarMassOutage
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+            exp_annotations:
+              summary: "More than five solar stations are offline simultaneously"
+      - eval_time: 30s
+        alertname: SolarZeroProduction
+        exp_alerts:
+          - exp_labels:
+              station: SOLAR_KV_008
+              severity: critical
+            exp_annotations:
+              summary: "Station SOLAR_KV_008 produces zero power despite solar irradiation > 500"
+      - eval_time: 3m
+        alertname: SolarAbnormalGeneration
+        exp_alerts:
+          - exp_labels:
+              station: SOLAR_KV_009
+              severity: warning
+            exp_annotations:
+              summary: "Station SOLAR_KV_009 deviates more than 30% from available 1h mean"
+  - interval: 10s
+    input_series:
+      - series: 'solar_station_status{station="SOLAR_KV_001"}'
+        values: '2+0x20'
+      - series: 'solar_station_last_seen_timestamp_seconds{station="SOLAR_KV_001"}'
+        values: '10+0x20'
+      - series: 'process_start_time_seconds{job="energy-consumer"}'
+        values: '0+0x20'
+      - series: 'energy_power_mw{station="SOLAR_KV_001"}'
+        values: '0+0x20'
+      - series: 'solar_irradiance_w_m2{station="SOLAR_KV_001"}'
+        values: '0+0x20'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: SolarStationOffline
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: SolarZeroProduction
+        exp_alerts: []

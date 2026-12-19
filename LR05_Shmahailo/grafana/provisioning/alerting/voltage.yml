@@ -1,0 +1,59 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: Solar voltage
+    folder: LR05 Shmahailo
+    interval: 1m
+    rules:
+      - uid: solar-high-voltage
+        title: Solar high voltage above 225 kV
+        condition: B
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 60
+              to: 0
+            datasourceUid: solar-prometheus
+            model:
+              datasource:
+                type: prometheus
+                uid: solar-prometheus
+              expr: max(energy_voltage_kv)
+              instant: true
+              range: false
+              refId: A
+              intervalMs: 1000
+              maxDataPoints: 43200
+          - refId: B
+            relativeTimeRange:
+              from: 0
+              to: 0
+            datasourceUid: __expr__
+            model:
+              datasource:
+                type: __expr__
+                uid: __expr__
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [225]
+                  operator:
+                    type: and
+                  query:
+                    params: [B]
+                  reducer:
+                    type: last
+                    params: []
+                  type: query
+              refId: B
+        for: 2m
+        noDataState: NoData
+        execErrState: Error
+        annotations:
+          summary: "Maximum simulated voltage exceeds 225 kV during 2 minutes"
+        labels:
+          severity: critical
+          lab: lr05
+        isPaused: false

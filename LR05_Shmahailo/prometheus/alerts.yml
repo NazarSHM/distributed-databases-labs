@@ -1,0 +1,101 @@
+groups:
+  - name: solar_recording
+    interval: 10s
+    rules:
+      - record: solar_expected_deviation_percent
+        expr: 100 * (energy_power_mw - solar_expected_power_mw) / clamp_min(solar_expected_power_mw, 0.1) and on(station) (solar_expected_power_mw > 0.1)
+      - record: solar_hourly_mean_mw
+        expr: avg_over_time(energy_power_mw[1h])
+      - record: solar_hourly_deviation_percent
+        expr: 100 * (energy_power_mw - solar_hourly_mean_mw) / clamp_min(solar_hourly_mean_mw, 0.1) and on(station) (solar_hourly_mean_mw > 0.1)
+      - record: solar_power_drop_1m_percent
+        expr: 100 * ((energy_power_mw offset 1m) - energy_power_mw) / clamp_min(energy_power_mw offset 1m, 0.1) and on(station) ((energy_power_mw offset 1m) > 0.1)
+      - record: solar_power_drop_5m_percent
+        expr: 100 * ((energy_power_mw offset 5m) - energy_power_mw) / clamp_min(energy_power_mw offset 5m, 0.1) and on(station) ((energy_power_mw offset 5m) > 0.1)
+  - name: solar_variant_1v
+    interval: 10s
+    rules:
+      - alert: SolarStationOffline
+        expr: (time() - solar_station_last_seen_timestamp_seconds > 60) and on(station) (solar_station_status != 2) and on() (time() - process_start_time_seconds{job="energy-consumer"} > 60)
+        labels:
+          severity: critical
+        annotations:
+          summary: "Station {{ $labels.station }} has no telemetry for more than 60 seconds"
+      - alert: SolarAbnormalGeneration
+        expr: (abs(solar_hourly_deviation_percent) > 30) and on(station) (solar_station_status == 1) and on(station) (count_over_time(energy_power_mw[1h]) >= 12)
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Station {{ $labels.station }} deviates more than 30% from available 1h mean"
+      - alert: SolarMassOutage
+        expr: count(solar_station_status == 0) > 5
+        labels:
+          severity: critical
+        annotations:
+          summary: "More than five solar stations are offline simultaneously"
+      - alert: SolarZeroProduction
+        expr: (energy_power_mw == 0) and on(station) (solar_irradiance_w_m2 > 500)
+        labels:
+          severity: critical
+        annotations:
+          summary: "Station {{ $labels.station }} produces zero power despite solar irradiation > 500"
+  - name: infrastructure_and_general
+    interval: 10s
+    rules:
+      - alert: EnergyProducerDown
+        expr: up{job="energy-producer"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Energy producer exporter unavailable"
+      - alert: EnergyConsumerDown
+        expr: up{job="energy-consumer"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Energy consumer exporter unavailable"
+      - alert: KafkaBrokerUnavailable
+        expr: solar_kafka_broker_up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Kafka metadata probe failed"
+      - alert: CassandraUnavailable
+        expr: solar_cassandra_up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Cassandra CQL probe failed"
+      - alert: KafkaConsumerLagHigh
+        expr: (sum(solar_kafka_consumer_lag) > 100) and on() (solar_kafka_lag_probe_up == 1)
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Consumer backlog exceeds 100 records"
+      - alert: SolarPanelOverheating
+        expr: (solar_temperature_c > 60) and on(station) (solar_station_status == 1)
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Panel temperature > 60 C at {{ $labels.station }}"
+      - alert: AbnormalVoltage
+        expr: abs(energy_voltage_kv - 220) > 10
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Voltage outside 210–230 kV at {{ $labels.station }}"
+      - alert: AbnormalFrequency
+        expr: abs(energy_frequency_hz - 50) > 0.5
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Frequency outside 49.5–50.5 Hz"

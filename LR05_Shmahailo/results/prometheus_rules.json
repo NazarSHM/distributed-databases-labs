@@ -1,0 +1,384 @@
+{
+  "status": "success",
+  "data": {
+    "groups": [
+      {
+        "name": "infrastructure_and_general",
+        "file": "/etc/prometheus/alerts.yml",
+        "rules": [
+          {
+            "state": "inactive",
+            "name": "EnergyProducerDown",
+            "query": "up{job=\"energy-producer\"} == 0",
+            "duration": 60,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "critical"
+            },
+            "annotations": {
+              "summary": "Energy producer exporter unavailable"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 0.000290822,
+            "lastEvaluation": "2026-12-19T00:24:42.616650676Z",
+            "type": "alerting"
+          },
+          {
+            "state": "inactive",
+            "name": "EnergyConsumerDown",
+            "query": "up{job=\"energy-consumer\"} == 0",
+            "duration": 60,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "critical"
+            },
+            "annotations": {
+              "summary": "Energy consumer exporter unavailable"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 5.5445e-05,
+            "lastEvaluation": "2026-12-19T00:24:42.616948151Z",
+            "type": "alerting"
+          },
+          {
+            "state": "inactive",
+            "name": "KafkaBrokerUnavailable",
+            "query": "solar_kafka_broker_up == 0",
+            "duration": 30,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "critical"
+            },
+            "annotations": {
+              "summary": "Kafka metadata probe failed"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 3.7281e-05,
+            "lastEvaluation": "2026-12-19T00:24:42.617004728Z",
+            "type": "alerting"
+          },
+          {
+            "state": "inactive",
+            "name": "CassandraUnavailable",
+            "query": "solar_cassandra_up == 0",
+            "duration": 30,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "critical"
+            },
+            "annotations": {
+              "summary": "Cassandra CQL probe failed"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 4.8101e-05,
+            "lastEvaluation": "2026-12-19T00:24:42.617043111Z",
+            "type": "alerting"
+          },
+          {
+            "state": "inactive",
+            "name": "KafkaConsumerLagHigh",
+            "query": "(sum(solar_kafka_consumer_lag) > 100) and on () (solar_kafka_lag_probe_up == 1)",
+            "duration": 30,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "warning"
+            },
+            "annotations": {
+              "summary": "Consumer backlog exceeds 100 records"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 0.000116481,
+            "lastEvaluation": "2026-12-19T00:24:42.617092365Z",
+            "type": "alerting"
+          },
+          {
+            "state": "inactive",
+            "name": "SolarPanelOverheating",
+            "query": "(solar_temperature_c > 60) and on (station) (solar_station_status == 1)",
+            "duration": 10,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "warning"
+            },
+            "annotations": {
+              "summary": "Panel temperature > 60 C at {{ $labels.station }}"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 0.000427743,
+            "lastEvaluation": "2026-12-19T00:24:42.617210078Z",
+            "type": "alerting"
+          },
+          {
+            "state": "inactive",
+            "name": "AbnormalVoltage",
+            "query": "abs(energy_voltage_kv - 220) > 10",
+            "duration": 120,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "critical"
+            },
+            "annotations": {
+              "summary": "Voltage outside 210\u2013230 kV at {{ $labels.station }}"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 0.000222703,
+            "lastEvaluation": "2026-12-19T00:24:42.617639714Z",
+            "type": "alerting"
+          },
+          {
+            "state": "inactive",
+            "name": "AbnormalFrequency",
+            "query": "abs(energy_frequency_hz - 50) > 0.5",
+            "duration": 60,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "critical"
+            },
+            "annotations": {
+              "summary": "Frequency outside 49.5\u201350.5 Hz"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 0.000201182,
+            "lastEvaluation": "2026-12-19T00:24:42.617864261Z",
+            "type": "alerting"
+          }
+        ],
+        "interval": 10,
+        "limit": 0,
+        "evaluationTime": 0.001494559,
+        "lastEvaluation": "2026-12-19T00:24:42.616572397Z"
+      },
+      {
+        "name": "solar_recording",
+        "file": "/etc/prometheus/alerts.yml",
+        "rules": [
+          {
+            "name": "solar_expected_deviation_percent",
+            "query": "100 * (energy_power_mw - solar_expected_power_mw) / clamp_min(solar_expected_power_mw, 0.1) and on (station) (solar_expected_power_mw > 0.1)",
+            "health": "ok",
+            "evaluationTime": 0.001170253,
+            "lastEvaluation": "2026-12-19T00:24:34.397722135Z",
+            "type": "recording"
+          },
+          {
+            "name": "solar_hourly_mean_mw",
+            "query": "avg_over_time(energy_power_mw[1h])",
+            "health": "ok",
+            "evaluationTime": 0.000365294,
+            "lastEvaluation": "2026-12-19T00:24:34.398894532Z",
+            "type": "recording"
+          },
+          {
+            "name": "solar_hourly_deviation_percent",
+            "query": "100 * (energy_power_mw - solar_hourly_mean_mw) / clamp_min(solar_hourly_mean_mw, 0.1) and on (station) (solar_hourly_mean_mw > 0.1)",
+            "health": "ok",
+            "evaluationTime": 0.000831199,
+            "lastEvaluation": "2026-12-19T00:24:34.399261168Z",
+            "type": "recording"
+          },
+          {
+            "name": "solar_power_drop_1m_percent",
+            "query": "100 * ((energy_power_mw offset 1m) - energy_power_mw) / clamp_min(energy_power_mw offset 1m, 0.1) and on (station) ((energy_power_mw offset 1m) > 0.1)",
+            "health": "ok",
+            "evaluationTime": 0.000840115,
+            "lastEvaluation": "2026-12-19T00:24:34.400094231Z",
+            "type": "recording"
+          },
+          {
+            "name": "solar_power_drop_5m_percent",
+            "query": "100 * ((energy_power_mw offset 5m) - energy_power_mw) / clamp_min(energy_power_mw offset 5m, 0.1) and on (station) ((energy_power_mw offset 5m) > 0.1)",
+            "health": "ok",
+            "evaluationTime": 0.000808516,
+            "lastEvaluation": "2026-12-19T00:24:34.400936711Z",
+            "type": "recording"
+          }
+        ],
+        "interval": 10,
+        "limit": 0,
+        "evaluationTime": 0.004057496,
+        "lastEvaluation": "2026-12-19T00:24:34.397689293Z"
+      },
+      {
+        "name": "solar_variant_1v",
+        "file": "/etc/prometheus/alerts.yml",
+        "rules": [
+          {
+            "state": "inactive",
+            "name": "SolarStationOffline",
+            "query": "(time() - solar_station_last_seen_timestamp_seconds > 60) and on (station) (solar_station_status != 2) and on () (time() - process_start_time_seconds{job=\"energy-consumer\"} > 60)",
+            "duration": 0,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "critical"
+            },
+            "annotations": {
+              "summary": "Station {{ $labels.station }} has no telemetry for more than 60 seconds"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 0.000702334,
+            "lastEvaluation": "2026-12-19T00:24:36.002395313Z",
+            "type": "alerting"
+          },
+          {
+            "state": "firing",
+            "name": "SolarAbnormalGeneration",
+            "query": "(abs(solar_hourly_deviation_percent) > 30) and on (station) (solar_station_status == 1) and on (station) (count_over_time(energy_power_mw[1h]) >= 12)",
+            "duration": 10,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "warning"
+            },
+            "annotations": {
+              "summary": "Station {{ $labels.station }} deviates more than 30% from available 1h mean"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "SolarAbnormalGeneration",
+                  "instance": "producer:8000",
+                  "job": "energy-producer",
+                  "severity": "warning",
+                  "station": "SOLAR_KV_003"
+                },
+                "annotations": {
+                  "summary": "Station SOLAR_KV_003 deviates more than 30% from available 1h mean"
+                },
+                "state": "firing",
+                "activeAt": "2026-12-19T00:24:26.001706075Z",
+                "value": "3.118953928939589e+01"
+              },
+              {
+                "labels": {
+                  "alertname": "SolarAbnormalGeneration",
+                  "instance": "producer:8000",
+                  "job": "energy-producer",
+                  "severity": "warning",
+                  "station": "SOLAR_KV_008"
+                },
+                "annotations": {
+                  "summary": "Station SOLAR_KV_008 deviates more than 30% from available 1h mean"
+                },
+                "state": "pending",
+                "activeAt": "2026-12-19T00:24:36.001706075Z",
+                "value": "4.9736117977706286e+01"
+              },
+              {
+                "labels": {
+                  "alertname": "SolarAbnormalGeneration",
+                  "instance": "producer:8000",
+                  "job": "energy-producer",
+                  "severity": "warning",
+                  "station": "SOLAR_KV_007"
+                },
+                "annotations": {
+                  "summary": "Station SOLAR_KV_007 deviates more than 30% from available 1h mean"
+                },
+                "state": "firing",
+                "activeAt": "2026-12-19T00:24:06.001706075Z",
+                "value": "3.717414476711805e+01"
+              },
+              {
+                "labels": {
+                  "alertname": "SolarAbnormalGeneration",
+                  "instance": "producer:8000",
+                  "job": "energy-producer",
+                  "severity": "warning",
+                  "station": "SOLAR_KV_001"
+                },
+                "annotations": {
+                  "summary": "Station SOLAR_KV_001 deviates more than 30% from available 1h mean"
+                },
+                "state": "firing",
+                "activeAt": "2026-12-19T00:23:46.001706075Z",
+                "value": "3.122237013561711e+01"
+              },
+              {
+                "labels": {
+                  "alertname": "SolarAbnormalGeneration",
+                  "instance": "producer:8000",
+                  "job": "energy-producer",
+                  "severity": "warning",
+                  "station": "SOLAR_KV_011"
+                },
+                "annotations": {
+                  "summary": "Station SOLAR_KV_011 deviates more than 30% from available 1h mean"
+                },
+                "state": "firing",
+                "activeAt": "2026-12-19T00:24:16.001706075Z",
+                "value": "3.1632238274608326e+01"
+              },
+              {
+                "labels": {
+                  "alertname": "SolarAbnormalGeneration",
+                  "instance": "producer:8000",
+                  "job": "energy-producer",
+                  "severity": "warning",
+                  "station": "SOLAR_KV_005"
+                },
+                "annotations": {
+                  "summary": "Station SOLAR_KV_005 deviates more than 30% from available 1h mean"
+                },
+                "state": "firing",
+                "activeAt": "2026-12-19T00:24:06.001706075Z",
+                "value": "3.243961464831758e+01"
+              }
+            ],
+            "health": "ok",
+            "evaluationTime": 0.001006201,
+            "lastEvaluation": "2026-12-19T00:24:36.003100122Z",
+            "type": "alerting"
+          },
+          {
+            "state": "inactive",
+            "name": "SolarMassOutage",
+            "query": "count(solar_station_status == 0) > 5",
+            "duration": 0,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "critical"
+            },
+            "annotations": {
+              "summary": "More than five solar stations are offline simultaneously"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 0.000201623,
+            "lastEvaluation": "2026-12-19T00:24:36.004108908Z",
+            "type": "alerting"
+          },
+          {
+            "state": "inactive",
+            "name": "SolarZeroProduction",
+            "query": "(energy_power_mw == 0) and on (station) (solar_irradiance_w_m2 > 500)",
+            "duration": 0,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "critical"
+            },
+            "annotations": {
+              "summary": "Station {{ $labels.station }} produces zero power despite solar irradiation > 500"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 0.000434155,
+            "lastEvaluation": "2026-12-19T00:24:36.004311753Z",
+            "type": "alerting"
+          }
+        ],
+        "interval": 10,
+        "limit": 0,
+        "evaluationTime": 0.002390029,
+        "lastEvaluation": "2026-12-19T00:24:36.002357822Z"
+      }
+    ]
+  }
+}

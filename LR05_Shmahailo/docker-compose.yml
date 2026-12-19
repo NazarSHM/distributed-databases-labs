@@ -1,0 +1,136 @@
+name: lr05_shmahailo
+
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.9.11
+    container_name: zookeeper-shmahailo-lr05
+    mem_limit: 512m
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+      KAFKA_HEAP_OPTS: "-Xms128m -Xmx256m"
+    volumes:
+      - zookeeper_data:/var/lib/zookeeper/data
+      - zookeeper_log:/var/lib/zookeeper/log
+
+  kafka:
+    image: confluentinc/cp-kafka:7.9.11
+    container_name: kafka-shmahailo-lr05
+    mem_limit: 1536m
+    depends_on:
+      - zookeeper
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: INTERNAL://0.0.0.0:29092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx768m"
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD", "kafka-topics", "--bootstrap-server", "kafka:29092", "--list"]
+      interval: 15s
+      timeout: 15s
+      retries: 12
+      start_period: 30s
+
+  cassandra:
+    image: cassandra:4.1.12
+    container_name: cassandra-shmahailo-lr05
+    mem_limit: 2048m
+    environment:
+      CASSANDRA_CLUSTER_NAME: SolarCluster-LR05-Shmahailo
+      CASSANDRA_DC: datacenter1
+      CASSANDRA_RACK: rack1
+      CASSANDRA_NUM_TOKENS: "16"
+      MAX_HEAP_SIZE: "768M"
+      HEAP_NEWSIZE: "192M"
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+      - ./bootstrap.cql:/lab/bootstrap.cql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh 127.0.0.1 9042 -e 'SELECT release_version FROM system.local;'"]
+      interval: 15s
+      timeout: 15s
+      retries: 15
+      start_period: 60s
+
+
+  producer:
+    image: solar-monitor-shmahailo-lr05:local
+    build: .
+    container_name: producer-shmahailo-lr05
+    mem_limit: 192m
+    command: ["python", "-u", "producer_shmahailo.py"]
+    restart: unless-stopped
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      SOLAR_CLOCK: demo
+      TELEMETRY_INTERVAL: "10"
+    volumes:
+      - ./control:/app/control:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  consumer:
+    image: solar-monitor-shmahailo-lr05:local
+    container_name: consumer-shmahailo-lr05
+    mem_limit: 384m
+    command: ["python", "-u", "consumer_shmahailo.py"]
+    restart: unless-stopped
+    depends_on:
+      kafka:
+        condition: service_healthy
+      cassandra:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8001:8001"
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: prometheus-shmahailo-lr05
+    mem_limit: 384m
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  grafana:
+    image: grafana/grafana:11.6.0
+    container_name: grafana-shmahailo-lr05
+    mem_limit: 512m
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  zookeeper_data:
+  zookeeper_log:
+  kafka_data:
+  cassandra_data:
+  prometheus_data:
+  grafana_data:

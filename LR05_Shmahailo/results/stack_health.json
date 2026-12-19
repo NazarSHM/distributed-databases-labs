@@ -1,0 +1,29 @@
+{
+  "targets": [
+    {
+      "job": "energy-consumer",
+      "health": "up"
+    },
+    {
+      "job": "energy-producer",
+      "health": "up"
+    },
+    {
+      "job": "prometheus",
+      "health": "up"
+    }
+  ],
+  "metrics": {
+    "count(solar_station_status)": 50.0,
+    "count(solar_station_last_seen_timestamp_seconds > 0)": 50.0,
+    "solar_kafka_broker_up": 1.0,
+    "solar_kafka_topic_partitions": 6.0,
+    "solar_cassandra_up": 1.0,
+    "solar_kafka_lag_probe_up": 1.0
+  },
+  "grafana": {
+    "database": "ok",
+    "version": "11.6.0",
+    "commit": "d2fdff9ee4d75c74bfd3a97c18a0b8e4d029f06e"
+  }
+}

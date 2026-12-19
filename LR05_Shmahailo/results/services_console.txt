@@ -1,0 +1,185 @@
+﻿consumer-shmahailo-lr05  | START Cassandra sink | group=solar-consumer-group-shmahailo-lr05
+producer-shmahailo-lr05  | START 50 stations | interval=10.0s | demo_clock=True
+consumer-shmahailo-lr05  | persisted+committed=100
+consumer-shmahailo-lr05  | persisted+committed=200
+consumer-shmahailo-lr05  | persisted+committed=300
+consumer-shmahailo-lr05  | persisted+committed=400
+consumer-shmahailo-lr05  | persisted+committed=500
+consumer-shmahailo-lr05  | persisted+committed=600
+consumer-shmahailo-lr05  | persisted+committed=700
+consumer-shmahailo-lr05  | persisted+committed=800
+consumer-shmahailo-lr05  | persisted+committed=900
+consumer-shmahailo-lr05  | persisted+committed=1000
+consumer-shmahailo-lr05  | persisted+committed=1100
+consumer-shmahailo-lr05  | persisted+committed=1200
+consumer-shmahailo-lr05  | persisted+committed=1300
+producer-shmahailo-lr05  | %4|1797638828.304|GETPID|producer-shmahailo-lr05#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+producer-shmahailo-lr05  | scenario=normal hour=12.000 online=49/50 generation=577.628 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.003 online=47/50 generation=565.654 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.006 online=48/50 generation=563.374 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.008 online=49/50 generation=575.091 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.011 online=46/50 generation=557.457 MW pending_acks=0
+consumer-shmahailo-lr05  | persisted+committed=1400
+producer-shmahailo-lr05  | scenario=normal hour=12.014 online=48/50 generation=570.085 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.017 online=49/50 generation=585.070 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.019 online=48/50 generation=590.877 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.022 online=47/50 generation=568.596 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.025 online=48/50 generation=575.883 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.028 online=48/50 generation=565.873 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.031 online=46/50 generation=563.888 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.033 online=49/50 generation=577.803 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.036 online=48/50 generation=576.896 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.039 online=49/50 generation=597.441 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.042 online=48/50 generation=577.529 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.044 online=48/50 generation=568.840 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.047 online=48/50 generation=565.048 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.050 online=48/50 generation=570.098 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.053 online=45/50 generation=538.848 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.056 online=47/50 generation=536.912 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.058 online=48/50 generation=583.806 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.061 online=48/50 generation=577.804 MW pending_acks=0
+consumer-shmahailo-lr05  | persisted+committed=1500
+consumer-shmahailo-lr05  | persisted+committed=1600
+consumer-shmahailo-lr05  | persisted+committed=1700
+consumer-shmahailo-lr05  | persisted+committed=1800
+consumer-shmahailo-lr05  | persisted+committed=1900
+consumer-shmahailo-lr05  | persisted+committed=2000
+consumer-shmahailo-lr05  | persisted+committed=2100
+consumer-shmahailo-lr05  | persisted+committed=2200
+consumer-shmahailo-lr05  | persisted+committed=2300
+consumer-shmahailo-lr05  | persisted+committed=2400
+consumer-shmahailo-lr05  | persisted+committed=2500
+consumer-shmahailo-lr05  | persisted+committed=2600
+consumer-shmahailo-lr05  | persisted+committed=2700
+consumer-shmahailo-lr05  | persisted+committed=2800
+consumer-shmahailo-lr05  | persisted+committed=2900
+consumer-shmahailo-lr05  | persisted+committed=3000
+consumer-shmahailo-lr05  | persisted+committed=3100
+consumer-shmahailo-lr05  | persisted+committed=3200
+consumer-shmahailo-lr05  | persisted+committed=3300
+consumer-shmahailo-lr05  | persisted+committed=3400
+consumer-shmahailo-lr05  | persisted+committed=3500
+consumer-shmahailo-lr05  | persisted+committed=3600
+consumer-shmahailo-lr05  | persisted+committed=3700
+consumer-shmahailo-lr05  | persisted+committed=3800
+consumer-shmahailo-lr05  | persisted+committed=3900
+consumer-shmahailo-lr05  | persisted+committed=4000
+consumer-shmahailo-lr05  | persisted+committed=4100
+consumer-shmahailo-lr05  | persisted+committed=4200
+consumer-shmahailo-lr05  | persisted+committed=4300
+consumer-shmahailo-lr05  | persisted+committed=4400
+consumer-shmahailo-lr05  | persisted+committed=4500
+consumer-shmahailo-lr05  | persisted+committed=4600
+consumer-shmahailo-lr05  | persisted+committed=4700
+producer-shmahailo-lr05  | scenario=normal hour=12.064 online=49/50 generation=593.232 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.067 online=48/50 generation=578.174 MW pending_acks=0
+consumer-shmahailo-lr05  | persisted+committed=4800
+producer-shmahailo-lr05  | scenario=normal hour=12.069 online=44/50 generation=517.205 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.072 online=47/50 generation=572.399 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.075 online=45/50 generation=524.018 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.078 online=49/50 generation=591.581 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.081 online=47/50 generation=571.788 MW pending_acks=0
+consumer-shmahailo-lr05  | persisted+committed=4900
+consumer-shmahailo-lr05  | persisted+committed=5000
+producer-shmahailo-lr05  | scenario=normal hour=12.083 online=50/50 generation=601.540 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.086 online=50/50 generation=599.030 MW pending_acks=0
+consumer-shmahailo-lr05  | persisted+committed=5100
+consumer-shmahailo-lr05  | persisted+committed=5200
+producer-shmahailo-lr05  | scenario=normal hour=12.089 online=47/50 generation=578.775 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.092 online=48/50 generation=569.041 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.094 online=45/50 generation=542.315 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.097 online=50/50 generation=604.480 MW pending_acks=0
+consumer-shmahailo-lr05  | persisted+committed=5300
+consumer-shmahailo-lr05  | persisted+committed=5400
+producer-shmahailo-lr05  | scenario=normal hour=12.100 online=47/50 generation=556.630 MW pending_acks=0
+consumer-shmahailo-lr05  | persisted+committed=5500
+consumer-shmahailo-lr05  | persisted+committed=5600
+producer-shmahailo-lr05  | scenario=normal hour=12.103 online=46/50 generation=556.333 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.106 online=48/50 generation=575.248 MW pending_acks=0
+consumer-shmahailo-lr05  | persisted+committed=5700
+consumer-shmahailo-lr05  | persisted+committed=5800
+consumer-shmahailo-lr05  | persisted+committed=5900
+consumer-shmahailo-lr05  | persisted+committed=6000
+producer-shmahailo-lr05  | scenario=normal hour=12.108 online=49/50 generation=591.860 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.111 online=46/50 generation=538.001 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.114 online=47/50 generation=568.372 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.117 online=45/50 generation=556.333 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.119 online=43/50 generation=523.653 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.122 online=44/50 generation=530.445 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.125 online=47/50 generation=577.663 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.128 online=49/50 generation=584.526 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.131 online=48/50 generation=565.001 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.133 online=48/50 generation=576.225 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.136 online=48/50 generation=586.300 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.139 online=49/50 generation=584.366 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.142 online=46/50 generation=541.324 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.144 online=48/50 generation=569.372 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.147 online=49/50 generation=588.151 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.150 online=47/50 generation=557.773 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.153 online=46/50 generation=557.358 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.156 online=48/50 generation=582.792 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.158 online=48/50 generation=576.525 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.161 online=49/50 generation=577.012 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.164 online=48/50 generation=577.845 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.167 online=50/50 generation=589.166 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.169 online=50/50 generation=603.420 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.172 online=50/50 generation=604.625 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.175 online=50/50 generation=612.684 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.178 online=50/50 generation=596.941 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.181 online=50/50 generation=590.767 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.183 online=50/50 generation=598.137 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.186 online=50/50 generation=589.845 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.189 online=50/50 generation=601.829 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.192 online=50/50 generation=608.892 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.194 online=50/50 generation=594.447 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.197 online=50/50 generation=597.364 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.200 online=50/50 generation=594.204 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.203 online=50/50 generation=600.745 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=baseline hour=12.206 online=50/50 generation=598.552 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.208 online=42/50 generation=493.954 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.211 online=42/50 generation=492.405 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.214 online=42/50 generation=494.851 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.217 online=42/50 generation=483.166 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.219 online=42/50 generation=483.257 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.222 online=42/50 generation=494.577 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.225 online=42/50 generation=493.347 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.228 online=42/50 generation=487.404 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.231 online=42/50 generation=494.247 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.233 online=42/50 generation=493.718 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.236 online=42/50 generation=487.126 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.239 online=42/50 generation=498.938 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.242 online=42/50 generation=492.018 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.244 online=42/50 generation=499.034 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.247 online=42/50 generation=482.842 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.250 online=42/50 generation=490.312 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.253 online=42/50 generation=495.049 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.256 online=42/50 generation=484.943 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.258 online=42/50 generation=491.228 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.261 online=42/50 generation=485.318 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.264 online=42/50 generation=484.231 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=fault hour=12.267 online=42/50 generation=485.381 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=recovery hour=12.269 online=50/50 generation=595.129 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=recovery hour=12.272 online=50/50 generation=606.226 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=recovery hour=12.275 online=50/50 generation=602.542 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=recovery hour=12.278 online=50/50 generation=601.254 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=recovery hour=12.281 online=50/50 generation=604.118 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=recovery hour=12.283 online=50/50 generation=608.736 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=recovery hour=12.286 online=50/50 generation=598.851 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=recovery hour=12.289 online=50/50 generation=609.974 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=recovery hour=12.292 online=50/50 generation=597.291 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.294 online=44/50 generation=541.630 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.297 online=47/50 generation=594.200 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.300 online=46/50 generation=553.858 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.303 online=49/50 generation=593.891 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.306 online=45/50 generation=529.901 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.308 online=46/50 generation=560.568 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.311 online=49/50 generation=579.526 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.314 online=45/50 generation=525.077 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.317 online=46/50 generation=550.632 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.319 online=49/50 generation=583.469 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.322 online=49/50 generation=599.523 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.325 online=49/50 generation=595.894 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.328 online=48/50 generation=575.866 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.331 online=45/50 generation=537.319 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.333 online=49/50 generation=601.047 MW pending_acks=0
+producer-shmahailo-lr05  | scenario=normal hour=12.336 online=46/50 generation=561.207 MW pending_acks=0

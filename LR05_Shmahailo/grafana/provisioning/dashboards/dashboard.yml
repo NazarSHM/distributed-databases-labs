@@ -1,0 +1,11 @@
+apiVersion: 1
+providers:
+  - name: LR05 Shmahailo
+    orgId: 1
+    folder: LR05 Shmahailo
+    type: file
+    disableDeletion: false
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards
