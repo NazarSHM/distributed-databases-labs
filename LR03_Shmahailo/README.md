@@ -5,6 +5,7 @@
 ## Звіт та відтворення
 
 - [Звіт PDF](report/LR03_Report_Shmahailo.pdf) · [Звіт Word](report/LR03_Report_Shmahailo.docx)
+- [Запис](results/write_summary.csv) · [Читання](results/read_summary.csv) · [Дисковий простір](results/disk_summary.csv) · [Рівні узгодженості](results/consistency_summary.csv)
 - [Налаштування трьох вузлів Cassandra](RUNBOOK.md#setup)
 - [Створення схем, генерація та базові експерименти](RUNBOOK.md#baseline)
 - [Оптимізація, MV, індекс, CL, backup/restore, TTL та перевірка](RUNBOOK.md#optimization)
