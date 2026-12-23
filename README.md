@@ -1,28 +1,4 @@
-# Distributed Databases & Solar Telemetry
-
-Hands-on coursework exploring streaming data, distributed storage and observability over simulated solar power plant telemetry.
-
-**Stack:** Python · Apache Kafka · Apache Cassandra · Docker Compose · Prometheus · Grafana
-
-## Featured work
-
-- [Telemetry monitoring and alerting](LR05_Shmahailo/): 50 simulated stations, a controlled outage and recovery, and four Prometheus rules verified. [Experiment results](LR05_Shmahailo/results/experiment_summary.json) · [Screenshots](LR05_Shmahailo/screenshots/)
-- [Cassandra optimization](LR03_Shmahailo/): benchmarked schemas using 1.08 million unique synthetic readings. Mean daily aggregation latency fell from 45.545 ms to 8.733 ms with daily partitions in the recorded local experiment. [Measurements](LR03_Shmahailo/results/)
-- [Kafka Streams](LR04_Shmahailo/): session windows and transactions.
-
-```mermaid
-flowchart LR
-    A["Solar station simulator"] --> B["Apache Kafka"]
-    B --> C["Python consumer"]
-    C --> D["Apache Cassandra"]
-    A --> E["Prometheus"]
-    C --> E
-    E --> F["Grafana"]
-```
-
-The telemetry is synthetic. The experiments use a local Docker environment; the latency figures are not production benchmarks. Lab 5 uses at-least-once delivery with idempotent Cassandra writes.
-
-## Coursework (Ukrainian)
+# Проєктування систем з розподіленими базами даних
 
 **Шмагайло Назар Романович · ТР-62мп · КПІ ім. Ігоря Сікорського · 2026–2027**
 
