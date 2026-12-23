@@ -2,7 +2,7 @@
 
 **Шмагайло Назар Романович, ТР-62мп, варіант 1В.** Сонячні електростанції Київської області: виявлення аномалій та швидке реагування.
 
-[Звіт PDF](report/LR05_Report_Shmahailo.pdf) · [Звіт Word](report/LR05_Report_Shmahailo.docx) · [Результати](results/experiment_summary.json) · [Скриншоти](screenshots/)
+[Результати](results/experiment_summary.json) · [Скриншоти](screenshots/)
 
 [Правила Prometheus](prometheus/alerts.yml) · [Журнал сповіщень](results/alert_timeline.csv) · [Порівняння станцій](results/station_comparison.csv)
 
@@ -53,14 +53,14 @@ python check_stack_shmahailo.py
 python -u run_experiment_shmahailo.py 2>&1 | Tee-Object results/experiment_console.txt
 ```
 
-Приблизно 7 хвилин 40 с плюс запити. baseline 150 с, fault 220 с, recovery 90 с. Сценарій fault: 001–007 offline, 008 zero production, 009 різке падіння, 010 перегрів/низький ККД, 011 maintenance, 012 висока напруга 237 кВ. Правило Grafana для напруги понад 225 кВ перевіряється щохвилини з очікуванням 2 хв. Для нього збережено конфігурацію. Фактичні спрацювання Prometheus наведено у звіті.
+Приблизно 7 хвилин 40 с плюс запити. baseline 150 с, fault 220 с, recovery 90 с. Сценарій fault: 001–007 offline, 008 zero production, 009 різке падіння, 010 перегрів/низький ККД, 011 maintenance, 012 висока напруга 237 кВ. Правило Grafana для напруги понад 225 кВ перевіряється щохвилини з очікуванням 2 хв. Для нього збережено конфігурацію. Фактичні спрацювання Prometheus наведено в [журналі сповіщень](results/alert_timeline.csv).
 
 Після тесту скрипт автоматично повертає normal. Якщо PowerShell примусово завершений, повернути вручну:
 ```powershell
 '{"scenario":"normal"}' | Set-Content control/scenario.json -Encoding ASCII
 ```
 
-Повний годинний baseline (необов'язково, якщо дозволяє час): `python -u run_experiment_shmahailo.py --baseline 3700`. У швидкому тесті avg_over_time[1h] використовує **наявну** історію, мінімум 12 scrape samples, не повну годину; це має бути явно зазначено у звіті. Навіть після recovery історичний алерт може залишатися активним через попередні нульові значення. Усі правила використовують часові вікна реального Prometheus.
+Повний годинний baseline (необов'язково, якщо дозволяє час): `python -u run_experiment_shmahailo.py --baseline 3700`. У швидкому тесті avg_over_time[1h] використовує **наявну** історію, мінімум 12 scrape samples, не повну годину. Навіть після recovery історичний алерт може залишатися активним через попередні нульові значення. Усі правила використовують часові вікна реального Prometheus.
 
 ## PromQL
 
