@@ -2,9 +2,8 @@
 
 **Шмагайло Назар Романович, ТР-62мп.** Варіант 1В: сонячні електростанції Київської області, Session Windows (gap 5 хв) + 2PC.
 
-## Звіт та результати
+## Результати
 
-- [Звіт PDF](report/LR04_Report_Shmahailo.pdf) · [Звіт Word](report/LR04_Report_Shmahailo.docx)
 - [Самодостатній dashboard (HTML)](results/dashboard_shmahailo.html) — завантажити та відкрити у браузері.
 - [Три фактичні скриншоти](screenshots/)
 - [Файли експериментів](results/) — CSV, JSON, журнали та верифікація.
