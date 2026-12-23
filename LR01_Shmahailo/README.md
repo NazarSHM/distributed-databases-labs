@@ -2,7 +2,7 @@
 
 **Шмагайло Назар Романович, ТР-62мп.**  
 Дисципліна: «Проєктування систем з розподіленими базами даних».  
-[Звіт PDF](report/LR01_Report_Shmahailo.pdf) · [Звіт Word](report/LR01_Report_Shmahailo.docx) · [Вимірювання](results/benchmark_results.csv) · [Гібридний тест](results/hybrid_summary.csv)
+[Вимірювання](results/benchmark_results.csv) · [Гібридний тест](results/hybrid_summary.csv)
 
 Варіант 1C: сонячні електростанції Київської області, гібридне навантаження.
 
@@ -110,4 +110,4 @@ docker run --rm --name hybrid-shmahailo --network lr01_shmahailo_default -v "$($
 Висновки стосуються синтетичної телеметрії й одного локального брокера.
 Метрики CPU/RSS вимірюються для клієнтського процесу. Пріоритет реалізовано
 на рівні Python-застосунку. Максимум прикладних записів in flight не є
-виміром Kafka offset lag. Детальні обмеження наведені у звіті.
+виміром Kafka offset lag.
