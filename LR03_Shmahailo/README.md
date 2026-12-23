@@ -2,15 +2,14 @@
 
 **Шмагайло Назар Романович, ТР-62мп.** Варіант 1, підваріант В — сонячні електростанції Київської області, операційна орієнтація.
 
-## Звіт та відтворення
+## Результати та відтворення
 
-- [Звіт PDF](report/LR03_Report_Shmahailo.pdf) · [Звіт Word](report/LR03_Report_Shmahailo.docx)
 - [Запис](results/write_summary.csv) · [Читання](results/read_summary.csv) · [Дисковий простір](results/disk_summary.csv) · [Рівні узгодженості](results/consistency_summary.csv)
 - [Налаштування трьох вузлів Cassandra](RUNBOOK.md#setup)
 - [Створення схем, генерація та базові експерименти](RUNBOOK.md#baseline)
 - [Оптимізація, MV, індекс, CL, backup/restore, TTL та перевірка](RUNBOOK.md#optimization)
 
-Застосовано Cassandra 4.1.12, Python 3.11, cassandra-driver 3.29.2, Docker Compose. Два логічні датацентри: datacenter1 (RF=2) і datacenter2 (RF=1). Дані синтетичні й детерміновані. 50 пристроїв, 30 діб, крок 2 хвилини. Звіт містить методику, CQL, таблиці, графіки, висновки та відповіді на контрольні питання.
+Застосовано Cassandra 4.1.12, Python 3.11, cassandra-driver 3.29.2, Docker Compose. Два логічні датацентри: datacenter1 (RF=2) і datacenter2 (RF=1). Дані синтетичні й детерміновані. 50 пристроїв, 30 діб, крок 2 хвилини.
 
 ## Фактичні підсумки
 
